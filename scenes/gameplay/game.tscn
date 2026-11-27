@@ -1,5 +1,46 @@
-[gd_scene format=3 uid="uid://dvsiujw523h0l"]
+[gd_scene format=4 uid="uid://dvsiujw523h0l"]
+
+[ext_resource type="PackedScene" uid="uid://bbgwbcikyde2w" path="res://scenes/gameplay/player.tscn" id="1_gac35"]
+[ext_resource type="Texture2D" uid="uid://br5xys5p30ttu" path="res://assets/tileset/nibiTileset.png" id="2_d5x8l"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xgptt"]
+texture = ExtResource("2_d5x8l")
+texture_region_size = Vector2i(8, 8)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -0.016601563, 4, 0, 4, 4, -4, 4)
+1:0/0/physics_layer_0/polygon_0/one_way_margin = 0.0
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+2:2/0 = 0
+1:2/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_gac35"]
+tile_size = Vector2i(8, 8)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_xgptt")
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_d5x8l"]
+distance = 32.0
 
 [node name="Game" type="Node2D" unique_id=1253427305]
 
+[node name="Player" parent="." unique_id=1651315057 instance=ExtResource("1_gac35")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1780162977]
+zoom = Vector2(1.5, 1.5)
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1573769619]
+tile_map_data = PackedByteArray("AAD7/wMAAAAAAAAAAAD8/wMAAAAAAAAAAAD9/wMAAAAAAAAAAAD+/wMAAAAAAAAAAAD//wMAAAAAAAAAAAAAAAMAAAAAAAAAAAABAAMAAAAAAAAAAAACAAMAAAAAAAAAAAADAAMAAAAAAAAAAAAEAAMAAAAAAAAAAAAFAAMAAAAAAAAAAAAGAAMAAAAAAAAAAAAHAAMAAAAAAAAAAAAIAAMAAAAAAAAAAAAJAAMAAAAAAAAAAAAKAAMAAAAAAAAAAAALAAMAAAAAAAAAAAAMAAMAAAAAAAAAAAANAAMAAAAAAAAAAAD6/wMAAAAAAAAAAAD5/wMAAAAAAAAAAAD4/wMAAAAAAAAAAAD3/wMAAAAAAAAAAAD2/wMAAAAAAAAAAAD1/wMAAAAAAAAAAAD0/wMAAAAAAAAAAADz/wMAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_gac35")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=888670373]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=743366638]
+position = Vector2(1, 56)
+shape = SubResource("WorldBoundaryShape2D_d5x8l")

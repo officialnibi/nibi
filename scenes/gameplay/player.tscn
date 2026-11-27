@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://bbgwbcikyde2w"]
 
+[ext_resource type="Script" uid="uid://c0n455xrvdtcg" path="res://scripts/player/components/baseMovement.gd" id="1_0j0ot"]
 [ext_resource type="Texture2D" uid="uid://d0fnly4jgmdx5" path="res://assets/player/LostNibi_Nibi.png" id="1_wgl7f"]
+[ext_resource type="Texture2D" uid="uid://dxrd21esbkc75" path="res://assets/player/LostNibi_SpecialMovement.png" id="2_hrnqq"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7n77a"]
 radius = 4.1231055
@@ -43,14 +45,67 @@ tracks/2/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:texture")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_wgl7f")]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_dap4h"]
 _data = {
 &"RESET": SubResource("Animation_hrnqq")
 }
 
+[sub_resource type="Animation" id="Animation_xwg0q"]
+resource_name = "BurstHeal"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_hrnqq")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:region_rect")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.28),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Rect2(8, 132, 8, 8), Rect2(64, 132, 8, 8)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CollisionShape2D:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
 [sub_resource type="Animation" id="Animation_dap4h"]
-resource_name = "PlayerDash"
+resource_name = "Dash"
 length = 2.0
 loop_mode = 1
 tracks/0/type = "value"
@@ -78,8 +133,94 @@ tracks/1/keys = {
 "values": [true]
 }
 
+[sub_resource type="Animation" id="Animation_efdaw"]
+resource_name = "FracturedWings"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(0, 0, 8, 8)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_hrnqq")]
+}
+
+[sub_resource type="Animation" id="Animation_ki2oj"]
+resource_name = "GodseekerJump"
+length = 0.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.35),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Rect2(0, 8, 24, 16), Rect2(48, 8, 24, 16), Rect2(24, 8, 24, 16)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_hrnqq")]
+}
+
+[sub_resource type="Animation" id="Animation_xxmvi"]
+resource_name = "Heal"
+length = 0.85
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.45),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Rect2(8, 108, 8, 8), Rect2(32, 108, 8, 8)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_hrnqq")]
+}
+
 [sub_resource type="Animation" id="Animation_wgl7f"]
-resource_name = "PlayerIdle"
+resource_name = "Idle"
 length = 2.0
 loop_mode = 1
 tracks/0/type = "value"
@@ -106,9 +247,49 @@ tracks/1/keys = {
 "update": 1,
 "values": [SubResource("CircleShape2D_7n77a")]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:texture")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_wgl7f")]
+}
+
+[sub_resource type="Animation" id="Animation_olumy"]
+resource_name = "StarBurst"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_hrnqq")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="Animation" id="Animation_0j0ot"]
-resource_name = "PlayerWalk"
+resource_name = "Walk"
 length = 1.75
 loop_mode = 1
 tracks/0/type = "value"
@@ -123,15 +304,63 @@ tracks/0/keys = {
 "update": 1,
 "values": [Rect2(0, 8, 8, 8), Rect2(8, 8, 8, 8), Rect2(16, 8, 8, 8), Rect2(24, 8, 8, 8), Rect2(32, 8, 8, 8), Rect2(40, 8, 8, 8), Rect2(48, 8, 8, 8), Rect2(56, 8, 8, 8), Rect2(64, 8, 8, 8), Rect2(72, 8, 8, 8), Rect2(80, 8, 8, 8), Rect2(88, 8, 8, 8), Rect2(96, 8, 8, 8)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_wgl7f")]
+}
+
+[sub_resource type="Animation" id="Animation_03k2y"]
+resource_name = "WallSlide"
+length = 1.05
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Rect2(8, 36, 8, 8), Rect2(32, 36, 8, 8), Rect2(56, 36, 8, 8)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_hrnqq")]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_wgl7f"]
 _data = {
-&"PlayerDash": SubResource("Animation_dap4h"),
-&"PlayerIdle": SubResource("Animation_wgl7f"),
-&"PlayerWalk": SubResource("Animation_0j0ot")
+&"BurstHeal": SubResource("Animation_xwg0q"),
+&"Dash": SubResource("Animation_dap4h"),
+&"FracturedWings": SubResource("Animation_efdaw"),
+&"GodseekerJump": SubResource("Animation_ki2oj"),
+&"Heal": SubResource("Animation_xxmvi"),
+&"Idle": SubResource("Animation_wgl7f"),
+&"StarBurst": SubResource("Animation_olumy"),
+&"Walk": SubResource("Animation_0j0ot"),
+&"WallSlide": SubResource("Animation_03k2y")
 }
 
 [node name="Player" type="CharacterBody2D" unique_id=1651315057]
+script = ExtResource("1_0j0ot")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=602048993]
 texture = ExtResource("1_wgl7f")
@@ -141,7 +370,6 @@ region_rect = Rect2(0, 0, 8, 8)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1327758909]
 libraries/ = SubResource("AnimationLibrary_dap4h")
 libraries/Player = SubResource("AnimationLibrary_wgl7f")
-autoplay = &"PlayerIdle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1370368893]
 shape = SubResource("CircleShape2D_7n77a")
