@@ -11,8 +11,9 @@ config_version=5
 [application]
 
 config/name="nibi"
-run/main_scene="uid://bbgwbcikyde2w"
+run/main_scene="uid://dvsiujw523h0l"
 config/features=PackedStringArray("4.7", "Forward Plus")
+run/max_fps=240
 config/icon="uid://bx4m8pqcq8vmq"
 
 [display]
@@ -26,6 +27,7 @@ window/stretch/mode="canvas_items"
 folder_colors={
 "res://assets/": "orange",
 "res://docs/": "blue",
+"res://resources/": "red",
 "res://scenes/": "pink",
 "res://scripts/": "purple",
 "res://shaders/": "green"

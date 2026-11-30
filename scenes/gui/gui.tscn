@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://du6ls4qrbc5pe"]
+
+[ext_resource type="PackedScene" uid="uid://ujs5rh6qahpm" path="res://scenes/gui/settings.tscn" id="1_x2qsw"]
+[ext_resource type="PackedScene" uid="uid://b5j2ro7c4tkrp" path="res://scenes/gui/map.tscn" id="2_0jpgx"]
+
+[node name="GUI" type="Node2D" unique_id=753547864]
+
+[node name="Settings" parent="." unique_id=467352107 instance=ExtResource("1_x2qsw")]
+
+[node name="Map" parent="." unique_id=1174119855 instance=ExtResource("2_0jpgx")]

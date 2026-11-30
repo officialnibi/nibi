@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://b5j2ro7c4tkrp"]
+
+[ext_resource type="Script" uid="uid://bwa2qx8qc74jp" path="res://scripts/gui/map.gd" id="1_h5jxr"]
+
+[node name="Map" type="Node2D" unique_id=1174119855]
+script = ExtResource("1_h5jxr")
+
+[node name="MapCooldown" type="Timer" parent="." unique_id=1061895030]
+wait_time = 0.35
+
+[node name="GUI" type="CanvasLayer" parent="." unique_id=1924769390]
+
+[node name="MapGUI" type="Control" parent="GUI" unique_id=1641988223]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0

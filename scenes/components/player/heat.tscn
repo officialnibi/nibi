@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c8cncybqwv4hf"]
+
+[ext_resource type="Script" uid="uid://u7ahnte7cpa1" path="res://scripts/player/components/heat.gd" id="1_tsan3"]
+
+[node name="Heat" type="Node2D" unique_id=560241907]
+script = ExtResource("1_tsan3")
+
+[node name="HeatGain" type="Timer" parent="." unique_id=1952923862]
+wait_time = 0.5
+
+[node name="HeatLoss" type="Timer" parent="." unique_id=1183002363]
+wait_time = 0.35
+
+[node name="GUI" type="CanvasLayer" parent="." unique_id=172022989]
+
+[node name="HeatGUI" type="Control" parent="GUI" unique_id=805876648]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cj7k60xugix6g"]
+
+[ext_resource type="Script" uid="uid://dok7ksdjgaa7m" path="res://scripts/player/components/doubleJump.gd" id="1_jnesh"]
+
+[node name="DoubleJump" type="Node2D" unique_id=925218309]
+script = ExtResource("1_jnesh")
+
+[node name="DoubleJumpDuration" type="Timer" parent="." unique_id=349844244]
+wait_time = 0.5
