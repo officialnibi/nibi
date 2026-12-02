@@ -3,16 +3,14 @@
 | Mechanic | Keybind | Description | Requirement | Floor | Floor Name |
 | --- | --- | ---| --- | --- | --- |
 | **Walk** | WASD | Core movement | n.a | n.a | n.a |
-| **Dash** | C | Long dash | n.a | n.a | n.a |
-| **Burst Dash** | Double C | Transforms **Dash** to a short burst dash on the 2nd use of dash (does not remove Dash) | Dash | ±5 | Horizons / Underground Railways |
+| **Dash** | C | Long dash | A dash that allows to break through hidden areas alongside to go past through blocked areas | n.a | n.a |
 | **Interact** | E | Interaction | n.a | n.a | n.a |
 | **Wall Slide** | Jump at a wall | After the jump at a wall, you perform a slide going downwards | n.a | n.a | n.a |
 | **Wall Jump** | From a WallSlide, Jump | After a **Wall Slide**, you may try to jump to perform a wall jump going upwards | n.a | n.a | n.a |
 | **Jump** | Space | Normal jump | n.a | n.a | n.a |
-| **Godseeker Jump** | Double Space | Double jump | n.a | ±7 | Mountain Peaks / Hellborn Chains |
-| **(YHWH) Yet High Wind Heights** | Triple Jump | Triple jump | Double jump | ±15 | Yet The Very High Wind at Large Heights / Heatwave
-| **Fractured Wings** | F | Slow falling | n.a | ±10 | Auroran Paths / Dark Valley |
-| **Star Gate** | Q | Allows u to teleport to a unlocked/already used safe spot where u make a checkpoint | n.a | ±25 | Celestial Stars / Glazing Stars |
+| **Godseeker Jump** | Double Space | Double jump | n.a | n.a | n.a |
+| **(YHWH) Yet High Wind Heights** | Triple Jump | Triple jump | Double jump | n.a | n.a |
+| **Fractured Wings** | F | Slow falling | n.a | n.a | n.a |
 | **Map** | M | Open the world map | Bought from the Shop | ±20 / ±40 | Shop |
 | **Pause** | Esc | Pause the game | n.a | n.a | n.a |
 | **Reset** | R | Automatically kills the player | n.a | n.a | n.a |

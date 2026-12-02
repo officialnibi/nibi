@@ -1,12 +1,21 @@
 [gd_scene format=3 uid="uid://b6q3y0fnu4uwl"]
 
 [ext_resource type="Script" uid="uid://bqkifhtmrqvbl" path="res://scripts/player/components/dash.gd" id="1_2a6os"]
+[ext_resource type="Resource" uid="uid://deymgeiwhq4u4" path="res://scripts/player/resources/baseResource.tres" id="2_s4b1e"]
 
-[node name="Dash" type="Node2D" unique_id=203816601]
+[node name="Dash" type="Node2D" unique_id=203816601 node_paths=PackedStringArray("DashDuration", "DashCooldown")]
 script = ExtResource("1_2a6os")
+PLAYERDATA = ExtResource("2_s4b1e")
+DashDuration = NodePath("DashDuration")
+DashCooldown = NodePath("DashCooldown")
 
 [node name="DashDuration" type="Timer" parent="." unique_id=66744179]
-wait_time = 0.45
+wait_time = 0.15
+one_shot = true
 
 [node name="DashCooldown" type="Timer" parent="." unique_id=1132029665]
 wait_time = 0.8
+one_shot = true
+
+[connection signal="timeout" from="DashDuration" to="." method="_on_dash_duration_timeout"]
+[connection signal="timeout" from="DashCooldown" to="." method="_on_dash_cooldown_timeout"]

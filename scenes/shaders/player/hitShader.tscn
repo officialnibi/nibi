@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bfrtlm6m2utyx"]
+
+[ext_resource type="Script" uid="uid://dxqsyiktciwwp" path="res://scripts/shaders/hitShader.gd" id="1_cvxl4"]
+
+[node name="HitShader" type="Node2D" unique_id=400868010 node_paths=PackedStringArray("FlashDuration")]
+script = ExtResource("1_cvxl4")
+FlashDuration = NodePath("FlashDuration")
+
+[node name="FlashDuration" type="Timer" parent="." unique_id=1949297503]
+wait_time = 4.0
+one_shot = true
+
+[connection signal="timeout" from="FlashDuration" to="." method="_on_flash_duration_timeout"]

@@ -1,12 +1,21 @@
 [gd_scene format=3 uid="uid://vbkcf463paxq"]
 
 [ext_resource type="Script" uid="uid://vj27wpsgwdl7" path="res://scripts/player/components/burstDash.gd" id="1_tensi"]
+[ext_resource type="Resource" uid="uid://deymgeiwhq4u4" path="res://scripts/player/resources/baseResource.tres" id="2_f7t7d"]
 
-[node name="BurstDash" type="Node2D" unique_id=148691558]
+[node name="BurstDash" type="Node2D" unique_id=148691558 node_paths=PackedStringArray("BurstDashDuration", "BurstDashCooldown")]
 script = ExtResource("1_tensi")
+PLAYERDATA = ExtResource("2_f7t7d")
+BurstDashDuration = NodePath("BurstDashDuration")
+BurstDashCooldown = NodePath("BurstDashCooldown")
 
 [node name="BurstDashDuration" type="Timer" parent="." unique_id=1949337003]
-wait_time = 0.25
+wait_time = 0.08
+one_shot = true
 
 [node name="BurstDashCooldown" type="Timer" parent="." unique_id=439952985]
-wait_time = 0.5
+wait_time = 0.45
+one_shot = true
+
+[connection signal="timeout" from="BurstDashDuration" to="." method="_on_burst_dash_duration_timeout"]
+[connection signal="timeout" from="BurstDashCooldown" to="." method="_on_burst_dash_cooldown_timeout"]

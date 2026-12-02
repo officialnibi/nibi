@@ -1,9 +1,12 @@
 [gd_scene format=3 uid="uid://d3v3y34nnpidn"]
 
 [ext_resource type="Script" uid="uid://b43m4egt2in1o" path="res://scripts/player/components/tripleJump.gd" id="1_lkb8e"]
+[ext_resource type="Resource" uid="uid://deymgeiwhq4u4" path="res://scripts/player/resources/baseResource.tres" id="2_01d2d"]
 
-[node name="TripleJump" type="Node2D" unique_id=293147736]
+[node name="TripleJump" type="Node2D" unique_id=293147736 node_paths=PackedStringArray("TripleJumpDuration")]
 script = ExtResource("1_lkb8e")
+PLAYERDATA = ExtResource("2_01d2d")
+TripleJumpDuration = NodePath("TripleJumpDuration")
 
 [node name="TripleJumpDuration" type="Timer" parent="." unique_id=2024304977]
 wait_time = 0.75
