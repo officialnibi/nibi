@@ -41,6 +41,13 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
+          
+      - name: Setup container dependencies & export templates
+        run: |
+          apt-get update && apt-get install -y --no-install-recommends libfontconfig1
+          mkdir -p ~/.local/share/godot
+          TEMPLATE_DIR=$(find / -type d -name "export_templates" 2>/dev/null | head -n 1)
+          ln -sfn "$TEMPLATE_DIR" ~/.local/share/godot/export_templates
         
       - name: Import project assets
         run: godot --headless --import
@@ -89,7 +96,7 @@ jobs:
 
       - name: Create Draft for Public Release Section
         if: github.ref == 'refs/heads/main'
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@v3.0.5
         with:
           tag_name: ${{ env.GAME_VERSION }}.${{ github.run_number }}${{ env.GAME_TAG}}
           name: ${{ env.APPLICATION_NAME }}-${{ env.GAME_VERSION }}.${{ github.run_number }}${{ env.GAME_TAG }}
@@ -104,7 +111,7 @@ jobs:
 
             ---
 
-            ${{ steps.cliff.outputs.content }}
+            ${{ steps.cliff.outputs.changelog }}
           files: |
             bin/nibi-windows.zip
             bin/nibi-android.apk
