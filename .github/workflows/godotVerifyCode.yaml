@@ -1,0 +1,18 @@
+name: Verify Godot Project Code
+on:
+  pull_request:
+    branches: [build, main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.7.2
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v7
+
+      - name: Import & Check Scripts
+        run: |
+          godot --headless --import
+          godot --headless --quit --check-only
