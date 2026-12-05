@@ -3,7 +3,7 @@ run-name: Export ${{env.APPLICATION_NAME}} (${{github.ref_name}})
 
 on:
   push:
-    branches: [build, main]
+    branches: [main]
   workflow_dispatch:
     inputs:
       task-target:
@@ -24,6 +24,11 @@ env:
   EXPORT_DIR_MACOS: bin/macos
   EXPORT_DIR_WINDOWS: bin/windows
   APPLICATION_NAME: nibi
+  GAME_VERSION: v0.0.0
+  GAME_TAG: -dev
+
+permissions:
+  contents: write
 
 jobs:
   exportWindows:
@@ -33,6 +38,8 @@ jobs:
     steps:
       - name: Checkout repo
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
         
       - name: Import project assets
         run: godot --headless --import
@@ -47,7 +54,7 @@ jobs:
         if: github.event_name == 'push' || inputs.task-target == 'Android' || inputs.task-target == 'all'
         run: |
           mkdir -p ${{env.EXPORT_DIR_ANDROID}}
-          godot --headless --export-release "Android" ${{env.EXPORT_DIR_ANDROID}}/${{env.APPLICATION_NAME}}.apk
+          godot --headless --export-debug "Android" ${{env.EXPORT_DIR_ANDROID}}/${{env.APPLICATION_NAME}}.apk
 
       - name: Export macOS .zip
         if: github.event_name == 'push' || inputs.task-target == 'macOS' || inputs.task-target == 'all'
@@ -60,4 +67,47 @@ jobs:
         with:
           name: ${{env.APPLICATION_NAME}}-${{github.ref_name}}
           path: bin/
+
+      - name: Package builds for Release
+        if: github.ref == 'refs/heads/main'
+        run: |
+          cd bin
+          [ -d "windows" ] && zip -r nibi-windows.zip windows/
+          [ -d "android" ] && cp android/nibi.apk ./nibi-android.apk
+          [ -d "macos" ] && cp macos/nibi.zip ./nibi-macos.zip
+
+      - name: Generate Changelog
+        if: github.ref == 'refs/heads/main'
+        id: cliff
+        uses: orhun/git-cliff-action@v4
+        with:
+          config: .github/config/cliff.toml
+          args: --latest --strip header
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Create Draft for Public Release Section
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ env.GAME_VERSION }}.${{ github.run_number }}${{ env.GAME_TAG}}
+          name: ${{ env.APPLICATION_NAME }}-${{ env.GAME_VERSION }}.${{ github.run_number }}${{ env.GAME_TAG }}
+          draft: true
+          generate_release_notes: false
+          fail_on_unmatched_files: false
+          body: |
+            > [!IMPORTANT]
+            > **This version is ${{ env.GAME_VERSION }}{{ env.GAME_TAG }}**!
+            > There may be noticeable problems or issues that still need to be implemented alongside several features
+              since it is in **${{ env.GAME_TAG }}**, install at your own risk.
+
+            ---
+
+            ${{ steps.cliff.outputs.content }}
+          files: |
+            bin/nibi-windows.zip
+            bin/nibi-android.apk
+            bin/nibi-macos.zip
+
+            
 
