@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question / Discuss
+    url: ../discussions
+    about: Please ask and answer your desired questions here.
+  - name: Discord Server
+    url: https://discord.gg/ChUHQpwj4Z
+    about: Join the community server to discuss further with the community and get more information alongside updates.
+  - name: Game Page (itch.io)
+    url: https://solrifter.itch.io/nibi?secret=pTHQy1Mtmteym0KCM0YCAVKeIxI
+    about: Check the latest build and support us.
