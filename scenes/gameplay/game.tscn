@@ -55,7 +55,6 @@ process_thread_messages = 0
 position = Vector2(143, 81)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1358507039]
-position_smoothing_enabled = true
 position_smoothing_speed = 8.0
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1953575824]
