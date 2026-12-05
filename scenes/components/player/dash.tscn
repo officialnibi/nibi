@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://b6q3y0fnu4uwl"]
+
+[ext_resource type="Script" uid="uid://bqkifhtmrqvbl" path="res://scripts/player/components/dash.gd" id="1_2a6os"]
+
+[node name="Dash" type="Node2D" unique_id=203816601]
+script = ExtResource("1_2a6os")
+
+[node name="DashDuration" type="Timer" parent="." unique_id=66744179]
+wait_time = 0.45
+
+[node name="DashCooldown" type="Timer" parent="." unique_id=1132029665]
+wait_time = 0.8

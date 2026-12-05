@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d0fnly4jgmdx5"
-path="res://.godot/imported/LostNibi_Nibi.png-090a21be88e39cb48f210c1ac08f7112.ctex"
+uid="uid://bl6ouk3bydngi"
+path="res://.godot/imported/nibi_spritesheet.png-76ea9b7afed0038f3c8b3696dcf5efc0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/player/LostNibi_Nibi.png"
-dest_files=["res://.godot/imported/LostNibi_Nibi.png-090a21be88e39cb48f210c1ac08f7112.ctex"]
+source_file="res://assets/player/nibi_spritesheet.png"
+dest_files=["res://.godot/imported/nibi_spritesheet.png-76ea9b7afed0038f3c8b3696dcf5efc0.ctex"]
 
 [params]
 

@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dp8hr3niyslj5"]
+
+[ext_resource type="Texture2D" uid="uid://bl6ouk3bydngi" path="res://assets/player/nibi_spritesheet.png" id="1_utt8b"]
+[ext_resource type="AnimationLibrary" uid="uid://dl8p4jrirm8mu" path="res://resources/assets/animations/gui/HeatGUI.res" id="2_16481"]
+
+[sub_resource type="Animation" id="Animation_utt8b"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(0, 648, 24, 24)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_utt8b")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_16481"]
+_data = {
+&"RESET": SubResource("Animation_utt8b")
+}
+
+[node name="HeatIcon" type="Sprite2D" unique_id=988719418]
+texture = ExtResource("1_utt8b")
+region_enabled = true
+region_rect = Rect2(0, 648, 24, 24)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=834171170]
+libraries/ = SubResource("AnimationLibrary_16481")
+libraries/HeatGUI = ExtResource("2_16481")
+autoplay = &"HeatGUI/HeatIdle"
