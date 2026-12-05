@@ -45,9 +45,10 @@ jobs:
       - name: Setup container dependencies & export templates
         run: |
           apt-get update && apt-get install -y --no-install-recommends libfontconfig1
-          mkdir -p ~/.local/share/godot
+          mkdir -p ~/.local/share/godot ~/.config
           TEMPLATE_DIR=$(find / -type d -name "export_templates" 2>/dev/null | head -n 1)
           ln -sfn "$TEMPLATE_DIR" ~/.local/share/godot/export_templates
+          ln -sfn /root/.config/godot ~/.config/godot
         
       - name: Import project assets
         run: godot --headless --import
