@@ -112,7 +112,7 @@ jobs:
 
             ---
 
-            ${{ steps.cliff.outputs.changelog }}
+            ${{ steps.cliff.outputs.content }}
           files: |
             bin/nibi-windows.zip
             bin/nibi-android.apk
