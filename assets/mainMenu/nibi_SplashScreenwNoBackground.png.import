@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dxrd21esbkc75"
-path="res://.godot/imported/LostNibi_SpecialMovement.png-8e456c85df4a205e234754ed65ca5e49.ctex"
+uid="uid://dq8g5sg2nc6t5"
+path="res://.godot/imported/nibi_SplashScreenwNoBackground.png-9118e0492e912a46352d7db79033aa86.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/player/LostNibi_SpecialMovement.png"
-dest_files=["res://.godot/imported/LostNibi_SpecialMovement.png-8e456c85df4a205e234754ed65ca5e49.ctex"]
+source_file="res://assets/mainMenu/nibi_SplashScreenwNoBackground.png"
+dest_files=["res://.godot/imported/nibi_SplashScreenwNoBackground.png-9118e0492e912a46352d7db79033aa86.ctex"]
 
 [params]
 

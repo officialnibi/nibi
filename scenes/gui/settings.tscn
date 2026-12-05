@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://ujs5rh6qahpm"]
+
+[ext_resource type="Script" uid="uid://31i2yagmcr8s" path="res://scripts/mainMenu/settings.gd" id="1_m3bbi"]
+
+[node name="Settings" type="Node2D" unique_id=467352107]
+script = ExtResource("1_m3bbi")
+
+[node name="GUI" type="CanvasLayer" parent="." unique_id=1832308047]
+
+[node name="SettingsGUI" type="Control" parent="GUI" unique_id=1967623117]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0

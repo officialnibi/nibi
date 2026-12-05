@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://ctxw8dpqe1bd0"]
+
+[ext_resource type="Script" uid="uid://b3lwycklkfg2g" path="res://scripts/player/components/hallucination.gd" id="1_kcyiu"]
+
+[node name="Hallucination" type="Node2D" unique_id=2057334841]
+script = ExtResource("1_kcyiu")
+
+[node name="HallucinationGain" type="Timer" parent="." unique_id=1819767228]
+wait_time = 0.65
+
+[node name="HallucinationLoss" type="Timer" parent="." unique_id=2039459643]
+wait_time = 0.45
+
+[node name="GUI" type="CanvasLayer" parent="." unique_id=1155438048]
+
+[node name="HallucinationGUI" type="Control" parent="GUI" unique_id=70505410]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0

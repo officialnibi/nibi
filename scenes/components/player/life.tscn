@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dlo8g2g07i8ve"]
+
+[ext_resource type="PackedScene" uid="uid://bgbduartq4tmj" path="res://scenes/gui/components/lifeIcon.tscn" id="1_2senk"]
+[ext_resource type="Script" uid="uid://bjxu6eballp8v" path="res://scripts/player/components/life.gd" id="1_s1lme"]
+
+[node name="Life" type="Node2D" unique_id=1694782462]
+script = ExtResource("1_s1lme")
+
+[node name="GUI" type="CanvasLayer" parent="." unique_id=768813829]
+
+[node name="LifeGUI" type="Control" parent="GUI" unique_id=81650203]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GUI/LifeGUI" unique_id=1875355769]
+layout_mode = 0
+offset_right = 60.0
+offset_bottom = 40.0
+
+[node name="Slot1" type="Control" parent="GUI/LifeGUI/HBoxContainer" unique_id=1654074794]
+custom_minimum_size = Vector2(15, 0)
+layout_mode = 2
+
+[node name="Life" parent="GUI/LifeGUI/HBoxContainer/Slot1" unique_id=765856933 instance=ExtResource("1_2senk")]
+
+[node name="Slot2" type="Control" parent="GUI/LifeGUI/HBoxContainer" unique_id=338773711]
+custom_minimum_size = Vector2(15, 0)
+layout_mode = 2
+
+[node name="Life" parent="GUI/LifeGUI/HBoxContainer/Slot2" unique_id=421667908 instance=ExtResource("1_2senk")]
+
+[node name="Slot3" type="Control" parent="GUI/LifeGUI/HBoxContainer" unique_id=83005371]
+custom_minimum_size = Vector2(15, 0)
+layout_mode = 2
+
+[node name="Life" parent="GUI/LifeGUI/HBoxContainer/Slot3" unique_id=221527566 instance=ExtResource("1_2senk")]

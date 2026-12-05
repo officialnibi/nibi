@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://d2482gk8xgcbj"]
+
+[ext_resource type="Texture2D" uid="uid://cj734ssqrbiks" path="res://assets/hud/nibi_ColdHighHUD.png" id="1_82pkp"]
+[ext_resource type="Script" uid="uid://v1k2f6vkkwh8" path="res://scripts/player/components/cold.gd" id="1_amium"]
+
+[node name="Cold" type="Node2D" unique_id=457678999]
+script = ExtResource("1_amium")
+
+[node name="ColdGain" type="Timer" parent="." unique_id=396311417]
+wait_time = 0.5
+
+[node name="ColdLoss" type="Timer" parent="." unique_id=994937558]
+wait_time = 0.35
+
+[node name="GUI" type="CanvasLayer" parent="." unique_id=1706931925]
+layer = 0
+
+[node name="ColdGUI" type="Control" parent="GUI" unique_id=1303119927]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColdHUD" type="TextureRect" parent="GUI/ColdGUI" unique_id=669050228]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("1_82pkp")

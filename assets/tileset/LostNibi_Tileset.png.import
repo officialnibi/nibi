@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://br5xys5p30ttu"
-path="res://.godot/imported/nibiTileset.png-62103780f889ac54ff3e36bdcd1c1694.ctex"
+uid="uid://dtcqflkitm1xf"
+path="res://.godot/imported/LostNibi_Tileset.png-0d8d03506ca7e4fa251f3082c5cbdcaa.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tileset/nibiTileset.png"
-dest_files=["res://.godot/imported/nibiTileset.png-62103780f889ac54ff3e36bdcd1c1694.ctex"]
+source_file="res://assets/tileset/LostNibi_Tileset.png"
+dest_files=["res://.godot/imported/LostNibi_Tileset.png-0d8d03506ca7e4fa251f3082c5cbdcaa.ctex"]
 
 [params]
 

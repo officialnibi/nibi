@@ -1,0 +1,31 @@
+name: Verify Godot Project Code
+on:
+  pull_request:
+    branches: [build, main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.7.2
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v7.0.1
+
+      - name: Install system dependencies
+        run: apt-get update && apt-get install -y --no-install-recommends libfontconfig1
+
+      - name: Import & Check Scripts
+        run: |
+          set -e
+          godot --headless --import 2>&1 | tee import.log
+          
+          if grep -E "^(ERROR:|SCRIPT ERROR:|Shader error)" import.log; then
+            echo "!! ERRORS FOUND IN SCENES, RESOURCES OR SHADERS"
+            exit 1
+          fi
+          
+          find . -name "*.gd" -print0 | xargs -0 -n 1 -P $(nproc) -I {} sh -c '
+            echo "Checking {}..."
+            godot --headless --check-only --script "{}"
+          '

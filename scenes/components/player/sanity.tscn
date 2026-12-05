@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dx07sm8gjrhpy"]
+
+[ext_resource type="Script" uid="uid://3qa7ix7kn3nj" path="res://scripts/player/components/sanity.gd" id="1_81abw"]
+
+[node name="Sanity" type="Node2D" unique_id=1274121731]
+script = ExtResource("1_81abw")
+
+[node name="SanityGain" type="Timer" parent="." unique_id=35732840]
+wait_time = 0.8
+
+[node name="SanityLoss" type="Timer" parent="." unique_id=1734153427]
+wait_time = 0.5
+
+[node name="GUI" type="CanvasLayer" parent="." unique_id=1945604571]
+
+[node name="SanityGUI" type="Control" parent="GUI" unique_id=201078553]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
