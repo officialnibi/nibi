@@ -1,4 +1,6 @@
 name: Godot 4.7.2 Export
+run-name: Export nibi (${{github.ref_name}})
+
 env:
   GODOT_VERSION: 4.7.2
   GODOT_PROJECT_LOCATION: project.godot
@@ -8,8 +10,7 @@ env:
   APPLICATION_NAME: nibi
   GAME_VERSION: v0.0.0
   GAME_TAG: -dev
-  
-run-name: Export ${{env.APPLICATION_NAME}} (${{github.ref_name}})
+
 
 on:
   push:
