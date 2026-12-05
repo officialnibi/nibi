@@ -44,7 +44,7 @@ jobs:
           
       - name: Setup container dependencies & export templates
         run: |
-          apt-get update && apt-get install -y --no-install-recommends libfontconfig1 curl xz-utils ca-certificates
+          apt-get update && apt-get install -y --no-install-recommends libfontconfig1 curl xz-utils ca-certificates jq
           mkdir -p ~/.local/share/godot ~/.config
           TEMPLATE_DIR=$(find / -type d -name "export_templates" 2>/dev/null | head -n 1)
           ln -sfn "$TEMPLATE_DIR" ~/.local/share/godot/export_templates
@@ -92,7 +92,6 @@ jobs:
         with:
           config: .github/config/cliff.toml
           args: --latest --strip header
-          token: ${{ secrets.GITHUB_TOKEN }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
