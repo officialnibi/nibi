@@ -1,4 +1,14 @@
 name: Godot 4.7.2 Export
+env:
+  GODOT_VERSION: 4.7.2
+  GODOT_PROJECT_LOCATION: project.godot
+  EXPORT_DIR_ANDROID: bin/android
+  EXPORT_DIR_MACOS: bin/macos
+  EXPORT_DIR_WINDOWS: bin/windows
+  APPLICATION_NAME: nibi
+  GAME_VERSION: v0.0.0
+  GAME_TAG: -dev
+  
 run-name: Export ${{env.APPLICATION_NAME}} (${{github.ref_name}})
 
 on:
@@ -16,16 +26,6 @@ on:
           - Android
           - macOS
           - all
-
-env:
-  GODOT_VERSION: 4.7.2
-  GODOT_PROJECT_LOCATION: project.godot
-  EXPORT_DIR_ANDROID: bin/android
-  EXPORT_DIR_MACOS: bin/macos
-  EXPORT_DIR_WINDOWS: bin/windows
-  APPLICATION_NAME: nibi
-  GAME_VERSION: v0.0.0
-  GAME_TAG: -dev
 
 permissions:
   contents: write
@@ -97,7 +97,7 @@ jobs:
           fail_on_unmatched_files: false
           body: |
             > [!IMPORTANT]
-            > **This version is ${{ env.GAME_VERSION }}{{ env.GAME_TAG }}**!
+            > **This version is ${{ env.GAME_VERSION }}.${{ github.run_number }}${{ env.GAME_TAG }}**!
             > There may be noticeable problems or issues that still need to be implemented alongside several features
               since it is in **${{ env.GAME_TAG }}**, install at your own risk.
 
