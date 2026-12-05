@@ -15,7 +15,7 @@
 ---
 | **Version** | **Status** | **Release Date** |
 | --- | --- | --- |
-| [v0.0.1-dev](https://github.com/Imagination-Lamp/nibi/releases/tag/v0.0.1-dev) | In-Dev | 2026-11-14 |
+| [v0.0.1-dev](../releases/tag/v0.0.1-dev) | In-Dev | 2026-11-14 |
 
 # Private Build
 | Field | Value |
