@@ -26,15 +26,7 @@ conventional_commits = true
 filter_unconventional = false
 commit_parsers = [
      # skip
-    { message = "^Merge pull request", skip = true },
-
-    # branch
-    { field = "github.pr_labels", pattern = "feat", group = "New Features" },
-    { field = "github.pr_labels", pattern = "fix", group = "Bugfixes" },
-    { field = "github.pr_labels", pattern = "chore", group = "Chores" },
-    { field = "github.pr_labels", pattern = "perf", group = "Performance" },
-    { field = "github.pr_labels", pattern = "docs", group = "Documentation" },
-    { field = "github.pr_labels", pattern = "ci", group = "CI & Workflows"},
+    { message = "^Merge (pull request|branch)", skip = true },
 
     # commit
     { message = "^feat|^add", group = "New Features" },
@@ -42,15 +34,15 @@ commit_parsers = [
     { message = "^chore", group = "Chores" },
     { message = "^perf", group = "Performance" },
     { message = "^docs", group = "Documentation" },
-    { message = "^ci", group = "CI & Workflows"},
+    { message = "^ci|^workflow", group = "CI & Workflows" },
 
-    # local git merge
-    { message = "^Merge branch.*['\"]?(feat|add)/", group = "New Features" },
-    { message = "^Merge branch.*['\"]?fix/", group = "Bugfixes" },
-    { message = "^Merge branch.*['\"]?chore/", group = "Chores" },
-    { message = "^Merge branch.*['\"]?perf/", group = "Performance" },
-    { message = "^Merge branch.*['\"]?docs/", group = "Documentation" },
-    { message = "^Merge branch.*['\"}?ci/", group = "CI & Workflows"},
+    # branch
+    { field = "github.pr_labels", pattern = "feat", group = "New Features" },
+    { field = "github.pr_labels", pattern = "fix", group = "Bugfixes" },
+    { field = "github.pr_labels", pattern = "chore", group = "Chores" },
+    { field = "github.pr_labels", pattern = "perf", group = "Performance" },
+    { field = "github.pr_labels", pattern = "docs", group = "Documentation" },
+    { field = "github.pr_labels", pattern = "ci|workflow", group = "CI & Workflows" },
 
     # other
     { message = ".*", group = "Other Changes" },

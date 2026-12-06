@@ -14,4 +14,4 @@ docs:
   - head-branch: ['^docs/']
 
 ci:
-  - head-branch: ['^ci/']
+  - head-branch: ['^ci/', '^workflow/']
