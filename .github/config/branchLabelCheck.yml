@@ -1,0 +1,17 @@
+feat:
+  - head-branch: ['^feat/', '^add/']
+
+fix:
+  - head-branch: ['^fix/']
+
+chore:
+  - head-branch: ['^chore/']
+
+perf:
+  - head-branch: ['^perf/']
+
+docs:
+  - head-branch: ['^docs/']
+
+ci:
+  - head-branch: ['^ci/', '^workflow/']
