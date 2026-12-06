@@ -3,7 +3,8 @@ body = """
 {% for group, commits in commits | group_by(attribute="group") %}
 ### {{ group | striptags | trim | upper_first }}
 {% for commit in commits %}
-- {{ commit.message }} {% if commit.github.pr_number %}(#{{ commit.github.pr_number }}){% else %}{{ commit.id | truncate(length=7, end="") }}{% endif %}
+{%- set clean_msg = commit.message | regex_replace(pattern="(?i)^(feat|add|fix|chore|perf|docs)\\s+", replace="") -%}
+- {% if commit.github.pr_number %}{{ clean_msg | trim_end_matches(pat="(#" ~ commit.github.pr_number ~ ")") | trim }} (#{{ commit.github.pr_number }}){% else %}{{ clean_msg }} {{ commit.id | truncate(length=7, end="") }}{% endif %}
 {%- endfor %}
 {% endfor %}
 
@@ -25,15 +26,17 @@ trim = true
 conventional_commits = true
 filter_unconventional = false
 commit_parsers = [
-     # skip
+    # skip
     { message = "^Merge (pull request|branch)", skip = true },
+    { message = "(?i)^(ci|workflow)", skip = true },
+    { field = "github.pr_labels", pattern = "ci|workflow", skip = true },
 
     # commit
-    { message = "^feat|^add", group = "New Features" },
-    { message = "^fix", group = "Bugfixes" },
-    { message = "^chore", group = "Chores" },
-    { message = "^perf", group = "Performance" },
-    { message = "^docs", group = "Documentation" },
+    { message = "(?i)^(feat|add)", group = "New Features" },
+    { message = "(?i)^fix", group = "Bugfixes" },
+    { message = "(?i)^chore", group = "Chores" },
+    { message = "(?i)^perf", group = "Performance" },
+    { message = "(?i)^docs", group = "Documentation" },
 
     # branch
     { field = "github.pr_labels", pattern = "feat", group = "New Features" },
