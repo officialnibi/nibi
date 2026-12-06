@@ -34,7 +34,6 @@ commit_parsers = [
     { message = "^chore", group = "Chores" },
     { message = "^perf", group = "Performance" },
     { message = "^docs", group = "Documentation" },
-    { message = "^ci|^workflow", group = "CI & Workflows" },
 
     # branch
     { field = "github.pr_labels", pattern = "feat", group = "New Features" },
@@ -42,7 +41,6 @@ commit_parsers = [
     { field = "github.pr_labels", pattern = "chore", group = "Chores" },
     { field = "github.pr_labels", pattern = "perf", group = "Performance" },
     { field = "github.pr_labels", pattern = "docs", group = "Documentation" },
-    { field = "github.pr_labels", pattern = "ci|workflow", group = "CI & Workflows" },
 
     # other
     { message = ".*", group = "Other Changes" },
