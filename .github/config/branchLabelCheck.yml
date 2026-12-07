@@ -1,17 +1,75 @@
-feat:
-  - head-branch: ['^feat/', '^add/']
+"for-game: feature":
+  - head-branch: ['^featGame/', '^addGame/']
 
-fix:
-  - head-branch: ['^fix/']
+"change: bugfix":
+  - head-branch: ['^bugfix/']
 
-chore:
+"change: quickfix":
+  - head-branch: ['^quickfix/']
+
+"change: patch":
+  - head-branch: ['^patch/']
+
+"community: contribution":
+  - head-branch: ['^contribution']
+
+"for-dev: chore":
   - head-branch: ['^chore/']
 
-perf:
-  - head-branch: ['^perf/']
+"for-dev: maintenance":
+  - head-branch: ['^maintenance/']
 
-docs:
-  - head-branch: ['^docs/']
+"for-dev: refactor":
+  - head-branch: ['^refactor/']
 
-ci:
+"in-game: assets":
+  - head-branch: ['^assets/']
+  - changed-files:
+    - any-glob-to-any-file: ['assets/**']
+
+"for-game: controls":
+  - head-branch: ['^controls/', '^control/']
+
+"in-game: graphics":
+  - head-branch: ['^graphics/', '^graphic/', '^texture/', '^textures/']
+
+"in-game: language":
+  - head-branch: ['^lang/', '^language/']
+
+"in-game: logic":
+  - head-branch: ['^logic/']
+
+"in-game: performance":
+  - head-branch: ['^perf/', '^performance/']
+
+"in-game: physics":
+  - head-branch: ['^physics/']
+
+"in-game: scripts":
+  - head-branch: ['^scripts/', '^scripting/']
+  - changed-files:
+    - any-glob-to-any-file: ['scripts/**']
+
+"in-game: settings":
+  - head-branch: ['^settings/']
+
+"in-game: text":
+  - head-branch: ['^text/', '^texts/']
+
+"in-game: ui":
+  - head-branch: ['^ui/', '^hud/']
+
+"repo: docs":
+  - changed-files:
+    - any-glob-to-any-file: ['**/*.md', 'docs/**', '!docs/GAME.md', '!docs/DISTRIBUTION.md', '!docs/CHANGELOG.md', '!docs/INSTALL.md']
+
+"for-game: docs":
+  - head-branch: ['^docs/', '^documentation/']
+  - changed-files:
+    - any-glob-to-any-file: ['docs/GAME.md', 'docs/DISTRIBUTION.md', 'docs/CHANGELOG.md', 'docs/INSTALL.md']
+
+# skip on releases via workflows
+"auto: ci":
   - head-branch: ['^ci/', '^workflow/']
+  - changed-files:
+    - any-glob-to-any-file: ['.github/workflows/**']

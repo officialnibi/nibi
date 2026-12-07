@@ -1,1 +1,12 @@
 * @SolRifter
+
+/.github/ @SolRifter
+/.docs/ @SolRifter
+
+/.editorconfig @SolRifter
+/.gitattributes @SolRifter
+/project.godot @SolRifter
+/export_presets.cfg @SolRifter
+/icon.svg @SolRifter
+/nibi_GameIcon.png @SolRifter
+/nibi_GameIcon.png.import @SolRifter

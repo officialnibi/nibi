@@ -1,0 +1,101 @@
+name: Check PR Title
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+env:
+  ALLOWED_TYPES: |
+    feat
+    add
+    fix
+    patch
+    quickfix
+    perf
+    ui
+    text
+    controls
+    lang
+    docs
+    chore
+    maintenance
+    refactor
+    script
+    logic
+    physics
+    assets
+    textures
+    graphics
+    settings
+    ci
+  ALLOWED_SCOPES: |
+    world
+    player
+    entities
+    movement
+    shader
+    ui
+    hud
+    workflows
+    docs
+    repo
+    resource
+
+jobs:
+  checkPRTitle:
+    name: Check PR Title
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Validate PR Title
+        id: lint_title
+        uses: amannn/action-semantic-pull-request@v6.1.4
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          requireScope: true
+          types: ${{ env.ALLOWED_TYPES }}
+          scopes: ${{ env.ALLOWED_SCOPES }}
+
+      - name: Manage PR Title Comment
+        if: always()
+        continue-on-error: true
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const marker = '### ❌ Invalid PR Title Format';
+            const types = process.env.ALLOWED_TYPES.trim().split('\n').map(t => `\`${t.trim()}\``).join(', ');
+            const scopes = process.env.ALLOWED_SCOPES.trim().split('\n').map(s => `\`${s.trim()}\``).join(', ');
+
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+            });
+            const botComment = comments.find(c => c.user.type === 'Bot' && c.body.includes(marker));
+
+            if ('${{ steps.lint_title.outcome }}' === 'failure') {
+              const body = `${marker}\n\nYour PR title must follow \`type(scope): description\` (e.g., \`feat(player): add wall jump\` or \`fix(ui): align health bar\`).\n\n* **Allowed types:** ${types}\n* **Allowed scopes:** ${scopes}`;
+
+              if (botComment) {
+                await github.rest.issues.updateComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  comment_id: botComment.id,
+                  body
+                });
+              } else {
+                await github.rest.issues.createComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: context.issue.number,
+                  body
+                });
+              }
+            } else if (botComment) {
+              await github.rest.issues.deleteComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: botComment.id
+              });
+            }
