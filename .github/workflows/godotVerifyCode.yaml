@@ -6,6 +6,9 @@ jobs:
   verify:
     name: Verify Godot Code
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
     container:
       image: barichello/godot-ci:4.7.2
     steps:
@@ -16,16 +19,55 @@ jobs:
         run: apt-get update && apt-get install -y --no-install-recommends libfontconfig1
 
       - name: Import & Check Scripts
+        id: godot_check
         run: |
-          set -e
           godot --headless --import 2>&1 | tee import.log
-          
-          if grep -E "^(ERROR:|SCRIPT ERROR:|Shader error)" import.log; then
+          grep -E "^(ERROR:|SCRIPT ERROR:|Shader error)" import.log > errors.txt || true
+
+          find . -name "*.gd" -print0 | xargs -0 -n 1 -P $(nproc) -I {} sh -c '
+            OUT=$(godot --headless --check-only --script "{}" 2>&1) || echo "$OUT" >> errors.txt
+          '
+
+          if [ -s errors.txt ]; then
             echo "!! ERRORS FOUND IN SCENES, RESOURCES OR SHADERS"
+            cat errors.txt
             exit 1
           fi
-          
-          find . -name "*.gd" -print0 | xargs -0 -n 1 -P $(nproc) -I {} sh -c '
-            echo "Checking {}..."
-            godot --headless --check-only --script "{}"
-          '
+
+      - name: Comment Godot Errors on PR
+        if: failure() && steps.godot_check.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = require('fs');
+            const errors = fs.existsSync('errors.txt')
+              ? fs.readFileSync('errors.txt', 'utf8').slice(0, 6000)
+              : 'Check the workflow logs for details.';
+
+            const body = `### ❌ Godot Project Check Failed\n\nGodot found errors while importing scenes/resources or checking \`.gd\` scripts:\n\n\`\`\`text\n${errors.trim()}\n\`\`\`\n\n*Fix the errors above and push a new commit to re-run this check.*`;
+
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+            });
+            const botComment = comments.find(c =>
+              c.user.type === 'Bot' && c.body.includes('### ❌ Godot Project Check Failed')
+            );
+
+            if (botComment) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: botComment.id,
+                body
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body
+              });
+            }
