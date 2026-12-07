@@ -3,7 +3,7 @@ body = """
 {% for group, commits in commits | group_by(attribute="group") %}
 ### {{ group | striptags | trim | upper_first }}
 {% for commit in commits %}
-{%- set clean_msg = commit.message | regex_replace(pattern="(?i)^(feat|add|fix|chore|perf|docs)\\s+", replace="") -%}
+{%- set clean_msg = commit.message | regex_replace(pattern="(?i)^(feat|add|fix|patch|quickfix|perf|performance|ui|gui|hud|text|texts|controls|control|lang|language|languages|docs|documentation)\\s+", replace="") -%}
 - {% if commit.github.pr_number %}{{ clean_msg | trim_end_matches(pat="(#" ~ commit.github.pr_number ~ ")") | trim }} (#{{ commit.github.pr_number }}){% else %}{{ clean_msg }} {{ commit.id | truncate(length=7, end="") }}{% endif %}
 {%- endfor %}
 {% endfor %}
@@ -26,24 +26,30 @@ trim = true
 conventional_commits = true
 filter_unconventional = false
 commit_parsers = [
+    # for players / viewers / users
     # skip
     { message = "^Merge (pull request|branch)", skip = true },
     { message = "(?i)^(ci|workflow)", skip = true },
-    { field = "github.pr_labels", pattern = "ci|workflow", skip = true },
+    { message = "(?i)^(chore|chores|maintenance|maintenances|refactor|refactors|script|scripts|logic|math|mathematics|physics|asset|assets|texture|textures|graphic|graphics|setting|settings)", skip = true },
+    { field = "github.pr_labels", pattern = "(auto: ci|repo: docs|for-dev: chore|for-dev: maintenance|for-dev: refactor)", skip = true },
 
     # commit
     { message = "(?i)^(feat|add)", group = "New Features" },
-    { message = "(?i)^fix", group = "Bugfixes" },
-    { message = "(?i)^chore", group = "Chores" },
-    { message = "(?i)^perf", group = "Performance" },
-    { message = "(?i)^docs", group = "Documentation" },
+    { message = "(?i)^(fix|patch|quickfix)", group = "Bugfixes" },
+    { message = "(?i)^(perf|performance)", group = "Performance Changes" },
+    { message = "(?i)^(ui|gui|hud|text|texts)", group = "UI & Text Changes" },
+    { message = "(?i)^(controls|control)", group = "Controls Support & Fixes" },
+    { message = "(?i)^(lang|language|languages)", group = "Language Support & Fixes" },
+    { message = "(?i)^(docs|documentation)", group = "Documentation" },
 
-    # branch
-    { field = "github.pr_labels", pattern = "feat", group = "New Features" },
-    { field = "github.pr_labels", pattern = "fix", group = "Bugfixes" },
-    { field = "github.pr_labels", pattern = "chore", group = "Chores" },
-    { field = "github.pr_labels", pattern = "perf", group = "Performance" },
-    { field = "github.pr_labels", pattern = "docs", group = "Documentation" },
+    # pr labels
+    { field = "github.pr_labels", pattern = "for-game: feature", group = "New Features" },
+    { field = "github.pr_labels", pattern = "change: (bugfix|quickfix|patch)", group = "Bugfixes" },
+    { field = "github.pr_labels", pattern = "in-game: performance", group = "Performance Changes" },
+    { field = "github.pr_labels", pattern = "in-game: (ui|text)", group = "UI & Text Changes" },
+    { field = "github.pr_labels", pattern = "in-game: language", group = "Language Support & Fixes" },
+    { field = "github.pr_labels", pattern = "for-game: controls", group = "Controls Support & Fixes" },
+    { field = "github.pr_labels", pattern = "for-game: docs", group = "Documentation" },
 
     # other
     { message = ".*", group = "Other Changes" },

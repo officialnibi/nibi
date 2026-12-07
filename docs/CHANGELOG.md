@@ -1,4 +1,4 @@
-# Changelog (v0.0.1-dev)
+# Changelog (v0.0.0-dev)
 - All noteable changes to the game are noted here as summary.
 - Website: n.a
 

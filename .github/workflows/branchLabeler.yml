@@ -10,6 +10,20 @@ jobs:
       contents: read
       pull-requests: write
     steps:
+      - name: Restrict dev branches to owners & collaborators
+        if: |
+          startsWith(github.head_ref, 'chore/') ||
+          startsWith(github.head_ref, 'maintenance/') ||
+          startsWith(github.head_ref, 'refactor/') ||
+          startsWith(github.head_ref, 'ci/') ||
+          startsWith(github.head_ref, 'workflow/')
+        run: |
+          ASSOC="${{ github.event.pull_request.author_association }}"
+          if [[ "$ASSOC" != "OWNER" && "$ASSOC" != "MEMBER" && "$ASSOC" != "COLLABORATOR" ]]; then
+            echo "::error::Only repository owners or maintainers can use these branches (e.g. chore/*, maintenance/*, ci/*)"
+            exit 1
+          fi
+
       - uses: actions/labeler@v7
         with:
           configuration-path: .github/config/branchLabelCheck.yml
