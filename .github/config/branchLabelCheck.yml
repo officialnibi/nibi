@@ -68,7 +68,7 @@
   - changed-files:
     - any-glob-to-any-file: ['docs/GAME.md', 'docs/DISTRIBUTION.md', 'docs/CHANGELOG.md', 'docs/INSTALL.md']
 
-# skip on releases 
+# skip on releases via workflows
 "auto: ci":
   - head-branch: ['^ci/', '^workflow/']
   - changed-files:
