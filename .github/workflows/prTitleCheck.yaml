@@ -15,7 +15,6 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           requireScope: true
-          reuireType: true
           types: |
             feat
             add
