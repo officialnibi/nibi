@@ -5,6 +5,7 @@ on:
 
 jobs:
   label:
+    name: Auto Label and Checks
     runs-on: ubuntu-latest
     permissions:
       contents: read

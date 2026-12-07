@@ -1,10 +1,10 @@
 name: Verify Godot Project Code
 on:
   pull_request:
-    branches: [build, main]
 
 jobs:
   verify:
+    name: Verify Godot Code
     runs-on: ubuntu-latest
     container:
       image: barichello/godot-ci:4.7.2

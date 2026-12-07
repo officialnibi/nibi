@@ -3,7 +3,7 @@ body = """
 {% for group, commits in commits | group_by(attribute="group") %}
 ### {{ group | striptags | trim | upper_first }}
 {% for commit in commits %}
-{%- set clean_msg = commit.message | regex_replace(pattern="(?i)^(feat|add|fix|patch|quickfix|perf|performance|ui|gui|hud|text|texts|controls|control|lang|language|languages|docs|documentation)\\s+", replace="") -%}
+{%- set clean_msg = commit.message | regex_replace(pattern="(?i)^(feat|add|fix|patch|quickfix|perf|performance|ui|hud|text|texts|controls|control|lang|language|languages|docs|documentation)\\s+", replace="") -%}
 - {% if commit.github.pr_number %}{{ clean_msg | trim_end_matches(pat="(#" ~ commit.github.pr_number ~ ")") | trim }} (#{{ commit.github.pr_number }}){% else %}{{ clean_msg }} {{ commit.id | truncate(length=7, end="") }}{% endif %}
 {%- endfor %}
 {% endfor %}
@@ -37,7 +37,7 @@ commit_parsers = [
     { message = "(?i)^(feat|add)", group = "New Features" },
     { message = "(?i)^(fix|patch|quickfix)", group = "Bugfixes" },
     { message = "(?i)^(perf|performance)", group = "Performance Changes" },
-    { message = "(?i)^(ui|gui|hud|text|texts)", group = "UI & Text Changes" },
+    { message = "(?i)^(ui|hud|text|texts)", group = "UI & Text Changes" },
     { message = "(?i)^(controls|control)", group = "Controls Support & Fixes" },
     { message = "(?i)^(lang|language|languages)", group = "Language Support & Fixes" },
     { message = "(?i)^(docs|documentation)", group = "Documentation" },
