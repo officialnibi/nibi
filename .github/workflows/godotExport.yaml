@@ -4,6 +4,7 @@ run-name: Export nibi (${{ inputs.select-version }})
 env:
   GODOT_VERSION: 4.7.2
   GODOT_PROJECT_LOCATION: project.godot
+  EXPORT_DIR: bin/
   EXPORT_DIR_ANDROID: bin/android
   EXPORT_DIR_MACOS: bin/macos
   EXPORT_DIR_WINDOWS: bin/windows
@@ -56,35 +57,36 @@ jobs:
           - platform: Windows
             input_key: build-windows
             preset: "Windows Desktop"
-            export_dir: ${{ env.EXPORT_DIR_WINDOWS }}
+            export_dir: EXPORT_DIR_WINDOWS
             ext: exe
             cmd: export-release
           - platform: Android
             input_key: build-android
             preset: "Android"
-            export_dir: ${{ env.EXPORT_DIR_ANDROID }}
+            export_dir: EXPORT_DIR_ANDROID
             ext: apk
             cmd: export-debug
           - platform: macOS
             input_key: build-macos
             preset: "macOS"
-            export_dir: ${{ env.EXPORT_DIR_MACOS }}
+            export_dir: EXPORT_DIR_MACOS
             ext: zip
             cmd: export-release
           - platform: HTML
             input_key: build-html
             preset: "Web"
-            export_dir: ${{ env.EXPORT_DIR_HTML }}
+            export_dir: EXPORT_DIR_HTML
             ext: html
             cmd: export-release
-    if: inputs[matrix.input_key] == true
     steps:
       - name: Checkout repo
+        if: inputs[matrix.input_key] == true
         uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
       
       - name: Setup container dependencies & export templates
+        if: inputs[matrix.input_key] == true
         run: |
           apt-get update && apt-get install -y --no-install-recommends libfontconfig1 curl xz-utils ca-certificates jq zip
           mkdir -p ~/.local/share/godot ~/.config
@@ -93,30 +95,36 @@ jobs:
           ln -sfn /root/.config/godot ~/.config/godot
 
       - name: Import project assets
+        if: inputs[matrix.input_key] == true
         run: godot --headless --import
 
       - name: Export and Package ${{ matrix.platform }}
+        if: inputs[matrix.input_key] == true
         run: |
-          mkdir -p ${{ matrix.export_dir }}
+          OUT_DIR="${{ env[matrix.export_dir] }}"
+          APP_OUT="$OUT_DIR/${{ env.APPLICATION_NAME }}.${{ matrix.ext }}"
+          mkdir -p "$OUT_DIR"
+
           if [ "${{ matrix.platform }}" = "HTML" ]; then
-            godot --headless --${{ matrix.cmd }} "${{ matrix.preset }}" ${{ matrix.export_dir }}/index.html
-            cd bin/html && zip -r ../nibi-html.zip .
+            godot --headless --${{ matrix.cmd }} "${{ matrix.preset }}" "$OUT_DIR/index.html"
+            (cd "$OUT_DIR" && zip -r "../${{ env.APPLICATION_NAME }}-html.zip" .)
           elif [ "${{ matrix.platform }}" = "Windows" ]; then
-            godot --headless --${{ matrix.cmd }} "${{ matrix.preset }}" ${{ matrix.export_dir }}/${{ env.APPLICATION_NAME }}.${{ matrix.ext }}
-            cd bin && zip -r nibi-windows.zip windows/
+            godot --headless --${{ matrix.cmd }} "${{ matrix.preset }}" "$APP_OUT"
+            (cd "${{ env.EXPORT_DIR }}" && zip -r "${{ env.APPLICATION_NAME }}-windows.zip" windows/)
           elif [ "${{ matrix.platform }}" = "Android" ]; then
-            godot --headless --${{ matrix.cmd }} "${{ matrix.preset }}" ${{ matrix.export_dir }}/${{ env.APPLICATION_NAME }}.${{ matrix.ext }}
-            cp ${{ matrix.export_dir }}/${{ env.APPLICATION_NAME }}.apk bin/nibi-android.apk
+            godot --headless --${{ matrix.cmd }} "${{ matrix.preset }}" "$APP_OUT"
+            cp "$APP_OUT" "${{ env.EXPORT_DIR }}${{ env.APPLICATION_NAME }}-android.apk"
           elif [ "${{ matrix.platform }}" = "macOS" ]; then
-            godot --headless --${{ matrix.cmd }} "${{ matrix.preset }}" ${{ matrix.export_dir }}/${{ env.APPLICATION_NAME }}.${{ matrix.ext }}
-            cp ${{ matrix.export_dir }}/${{ env.APPLICATION_NAME }}.zip bin/nibi-macos.zip
+            godot --headless --${{ matrix.cmd }} "${{ matrix.preset }}" "$APP_OUT"
+            cp "$APP_OUT" "${{ env.EXPORT_DIR }}${{ env.APPLICATION_NAME }}-macos.zip"
           fi
 
       - name: Upload ${{ matrix.platform }} build
+        if: inputs[matrix.input_key] == true
         uses: actions/upload-artifact@v7
         with:
           name: ${{ env.APPLICATION_NAME }}-${{ matrix.platform }}-${{ inputs.select-version }}
-          path: bin/nibi-*
+          path: ${{ env.EXPORT_DIR }}${{ env.APPLICATION_NAME }}-*
 
   publish-release:
     name: Publish Draft Release
@@ -132,7 +140,7 @@ jobs:
       - name: Download all built artifacts
         uses: actions/download-artifact@v7
         with:
-          path: bin/
+          path: ${{ env.EXPORT_DIR }}
           merge-multiple: true
 
       - name: Generate Changelog
@@ -140,9 +148,10 @@ jobs:
         uses: orhun/git-cliff-action@v4
         with:
           config: .github/config/cliff.toml
-          args: --latest --strip header
+          args: --tag ${{ inputs.select-version }} --strip header
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPO: ${{ github.repository }}
       
       - name: Create Draft for Public Release Section
         uses: softprops/action-gh-release@v3.0.5

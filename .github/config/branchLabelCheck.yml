@@ -1,17 +1,31 @@
-feat:
+"feat":
   - head-branch: ['^feat/', '^add/']
 
-fix:
+"for-game: feature":
+  - head-branch: ['^featGame/', 'addGame/']
+  - changed-files:
+    - any-glob-to-any-file: ['scenes/**', 'scripts/**', 'scenes/**', 'resources/**']
+
+"bugfix":
   - head-branch: ['^fix/']
 
-chore:
+"chore":
   - head-branch: ['^chore/']
 
-perf:
+"perf":
   - head-branch: ['^perf/']
 
-docs:
+"docs":
   - head-branch: ['^docs/']
+  - changed-files:
+    - any-glob-to-any-file: ['**/*.md', 'docs/**']
 
-ci:
+"for-game: docs":
+  - changed-files:
+    - any-glob-to-any-file: ['docs/GAME.md', 'docs/DISTRIBUTION.md', 'docs/CHANGELOG.md', 'docs/INSTALL.md']
+
+
+"ci":
   - head-branch: ['^ci/', '^workflow/']
+  - changed-files:
+    - any-glob-to-any-file: ['.github/workflows/**']
