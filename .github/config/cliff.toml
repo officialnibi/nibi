@@ -5,18 +5,18 @@ body = """
 {% for commit in commits %}
 {%- set clean_msg = commit.message | replace_regex(from="(?i)^(feat|add|fix|patch|quickfix|perf|performance|ui|hud|text|texts|controls|control|lang|language|languages|docs|documentation)\\s+", to="") -%}
 - {% if commit.remote.pr_number %}{{ clean_msg | trim_end_matches(pat="(#" ~ commit.remote.pr_number ~ ")") | trim }} (#{{ commit.remote.pr_number }}){% else %}{{ clean_msg }} {{ commit.id | truncate(length=7, end="") }}{% endif %}
-{%- endfor %}
 {% endfor %}
-
+{% endfor %}
 {%- if github.contributors | filter(attribute="is_first_time", value=true) | length != 0 %}
-### New Contributors
-{%- for contributor in github.contributors | filter(attribute="is_first_time", value=true) %}
-* @{{ contributor.username }} made their first contribution
-{%- endfor %}
-{%- endif %}
 
-{% if previous.version -%}
-**Full Changelog**: https://github.com/{{ remote.github.owner }}/{{ remote.github.repo }}/compare/{{ previous.version }}...{{ version }}
+### New Contributors
+{% for contributor in github.contributors | filter(attribute="is_first_time", value=true) %}
+* @{{ contributor.username }} made their first contribution
+{% endfor %}
+{%- endif %}
+{% if previous.version %}
+
+**Full Changelog**: https://github.com{{ remote.github.owner }}/{{ remote.github.repo }}/compare/{{ previous.version }}...{{ version }}
 {%- endif %}
 """
 
