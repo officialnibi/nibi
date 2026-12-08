@@ -60,8 +60,15 @@
   - head-branch: ['^ui/', '^hud/']
 
 "repo: docs":
-  - changed-files:
-    - any-glob-to-any-file: ['**/*.md', 'docs/**', '!docs/GAME.md', '!docs/DISTRIBUTION.md', '!docs/CHANGELOG.md', '!docs/INSTALL.md']
+  - all:
+      - changed-files:
+          - any-glob-to-any-file: ['**/*.md', 'docs/**']
+      - changed-files:
+          - all-globs-to-any-file:
+              - '!docs/GAME.md'
+              - '!docs/DISTRIBUTION.md'
+              - '!docs/CHANGELOG.md'
+              - '!docs/INSTALL.md'
 
 "for-game: docs":
   - head-branch: ['^docs/', '^documentation/']
