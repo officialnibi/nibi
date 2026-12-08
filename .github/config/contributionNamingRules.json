@@ -1,0 +1,12 @@
+{
+    "types": [
+        "feat", "add", "fix", "patch", "quickfix", "perf", "ui", "text",
+        "controls", "lang", "docs", "chore", "maintenance", "refactor",
+        "script", "logic", "physics", "assets", "textures", "graphics",
+        "settings", "ci"
+    ],
+    "scopes": [
+        "world", "player", "entities", "movement", "shader", "ui", "hud",
+        "workflows", "docs", "repo", "resource"
+    ]
+}
