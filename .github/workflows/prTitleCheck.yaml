@@ -4,49 +4,41 @@ on:
     types: [opened, edited, synchronize, reopened]
 
 env:
-  ALLOWED_TYPES: |
-    feat
-    add
-    fix
-    patch
-    quickfix
-    perf
-    ui
-    text
-    controls
-    lang
-    docs
-    chore
-    maintenance
-    refactor
-    script
-    logic
-    physics
-    assets
-    textures
-    graphics
-    settings
-    ci
-  ALLOWED_SCOPES: |
-    world
-    player
-    entities
-    movement
-    shader
-    ui
-    hud
-    workflows
-    docs
-    repo
-    resource
+  CONFIG_DIR: .github/config/
+  COMMIT_RULES_FILE: commitRules.json
 
 jobs:
   checkPRTitle:
     name: Check PR Title
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pull-requests: write
     steps:
+      - name: Load Commit Rules
+        id: rules
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const dir = process.env.CONFIG_DIR.replace(/\/+$/, '');
+            const file = process.env.COMMIT_RULES_FILE.replace(/^\/+/, '');
+            const rulesPath = `${dir}/${file}`;
+
+            const { data } = await github.rest.repos.getContent({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              path: rulesPath,
+              ref: context.payload.pull_request.base.ref,
+            });
+            const { types, scopes } = JSON.parse(
+              Buffer.from(data.content, 'base64').toString('utf8')
+            );
+
+            core.setOutput('types', types.join('\n'));
+            core.setOutput('scopes', scopes.join('\n'));
+            core.setOutput('types_md', types.map(t => `\`${t}\``).join(', '));
+            core.setOutput('scopes_md', scopes.map(s => `\`${s}\``).join(', '));
+
       - name: Validate PR Title
         id: lint_title
         uses: amannn/action-semantic-pull-request@v6.1.4
@@ -54,18 +46,22 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           requireScope: true
-          types: ${{ env.ALLOWED_TYPES }}
-          scopes: ${{ env.ALLOWED_SCOPES }}
+          types: ${{ steps.rules.outputs.types }}
+          scopes: ${{ steps.rules.outputs.scopes }}
 
       - name: Manage PR Title Comment
         if: always()
         continue-on-error: true
         uses: actions/github-script@v9
+        env:
+          TYPES_MD: ${{ steps.rules.outputs.types_md }}
+          SCOPES_MD: ${{ steps.rules.outputs.scopes_md }}
+          LINT_OUTCOME: ${{ steps.lint_title.outcome }}
         with:
           script: |
             const marker = '### ❌ Invalid PR Title Format';
-            const types = process.env.ALLOWED_TYPES.trim().split('\n').map(t => `\`${t.trim()}\``).join(', ');
-            const scopes = process.env.ALLOWED_SCOPES.trim().split('\n').map(s => `\`${s.trim()}\``).join(', ');
+            const types = process.env.TYPES_MD || '';
+            const scopes = process.env.SCOPES_MD || '';
 
             const { data: comments } = await github.rest.issues.listComments({
               owner: context.repo.owner,
@@ -74,7 +70,7 @@ jobs:
             });
             const botComment = comments.find(c => c.user.type === 'Bot' && c.body.includes(marker));
 
-            if ('${{ steps.lint_title.outcome }}' === 'failure') {
+            if (process.env.LINT_OUTCOME === 'failure') {
               const body = `${marker}\n\nYour PR title must follow \`type(scope): description\` (e.g., \`feat(player): add wall jump\` or \`fix(ui): align health bar\`).\n\n* **Allowed types:** ${types}\n* **Allowed scopes:** ${scopes}`;
 
               if (botComment) {
