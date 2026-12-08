@@ -1,0 +1,80 @@
+name: Comment Godot Check Result
+on:
+  workflow_run:
+    workflows: ["Verify Godot Project Code"]
+    types:
+      - completed
+
+permissions:
+  actions: read
+  pull-requests: write
+
+jobs:
+  comment:
+    name: Post or Clear Godot Error Comment
+    runs-on: ubuntu-latest
+    if: github.event.workflow_run.event == 'pull_request'
+    steps:
+      - name: Download check result artifact
+        id: download
+        continue-on-error: true
+        uses: actions/download-artifact@v7
+        with:
+          name: godot-check-result
+          run-id: \${{ github.event.workflow_run.id }}
+          github-token: \${{ secrets.GITHUB_TOKEN }}
+          path: pr-result
+
+      - name: Manage Godot Error Comment on PR
+        if: steps.download.outcome == 'success'
+        uses: actions/github-script@v9
+        env:
+          CONCLUSION: \${{ github.event.workflow_run.conclusion }}
+        with:
+          script: |
+            const fs = require('fs');
+            if (!fs.existsSync('pr-result/pr_number.txt')) return;
+
+            const prNumber = Number(fs.readFileSync('pr-result/pr_number.txt', 'utf8').trim());
+            if (!prNumber) return;
+
+            const marker = '### ❌ Godot Project Check Failed';
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: prNumber,
+            });
+            const botComment = comments.find(c => c.user.type === 'Bot' && c.body.includes(marker));
+
+            if (process.env.CONCLUSION === 'failure') {
+              let errors = fs.existsSync('pr-result/errors.txt')
+                ? fs.readFileSync('pr-result/errors.txt', 'utf8').slice(0, 6000).trim()
+                : 'Check the workflow logs for details.';
+
+              // Prevent triple-backticks inside Godot error output from breaking the markdown code block
+              errors = errors.replace(/```/g, "'''");
+
+              const body = `${marker}\n\nGodot found errors while importing scenes/resources or checking \`.gd\` scripts:\n\n\`\`\`text\n${errors}\n\`\`\`\n\n*Fix the errors above and push a new commit to re-run this check.*`;
+
+              if (botComment) {
+                await github.rest.issues.updateComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  comment_id: botComment.id,
+                  body
+                });
+              } else {
+                await github.rest.issues.createComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: prNumber,
+                  body
+                });
+              }
+            } else if (botComment) {
+              await github.rest.issues.deleteComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: botComment.id
+              });
+            }
