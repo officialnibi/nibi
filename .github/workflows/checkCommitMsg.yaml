@@ -109,7 +109,15 @@ jobs:
                 '   ```bash',
                 '   git push --force-with-lease',
                 '   ```',
-                '   If anything goes sideways mid-rebase, cancel with `git rebase --abort`.'
+                '   If anything goes sideways mid-rebase, cancel with `git rebase --abort`.',
+                '',
+                '#### How to fix in VS Code (Git Graph extension)',
+                'Requires the **Git Graph** extension (`mhutchie.git-graph`), not VS Code\'s built-in Graph.',
+                '1. Open **Git Graph** (status bar or `Git Graph: View Git Graph`).',
+                '2. Right-click the commit just below your branch commits (usually `origin/main`) → **Rebase current branch on this Commit...**.',
+                '3. Check **Launch Interactive Rebase** and confirm.',
+                '4. Change `pick` to `reword` on each bad commit, save and close, edit each message, save and close.',
+                '5. Force-push your branch (do not pull first).'
               ].join('\n');
 
               if (botComment) {
