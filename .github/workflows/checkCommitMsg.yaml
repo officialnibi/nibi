@@ -1,0 +1,151 @@
+name: Check PR Commit History
+on:
+  pull_request_target:
+    types: [opened, edited, synchronize, reopened]
+
+env:
+  ALLOWED_TYPES: |
+    feat
+    add
+    fix
+    patch
+    quickfix
+    perf
+    ui
+    text
+    controls
+    lang
+    docs
+    chore
+    maintenance
+    refactor
+    script
+    logic
+    physics
+    assets
+    textures
+    graphics
+    settings
+    ci
+  ALLOWED_SCOPES: |
+    world
+    player
+    entities
+    movement
+    shader
+    ui
+    hud
+    workflows
+    docs
+    repo
+    resource
+
+jobs:
+  checkCommitHistory:
+    name: Check PR Commit History
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Validate All PR Commits
+        id: lint_commits
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const types = process.env.ALLOWED_TYPES.trim().split('\n').map(t => t.trim()).filter(Boolean);
+            const scopes = process.env.ALLOWED_SCOPES.trim().split('\n').map(s => s.trim()).filter(Boolean);
+            const regex = new RegExp(`^(${types.join('|')})\\((${scopes.join('|')})\\): .+`);
+
+            const commits = await github.paginate(github.rest.pulls.listCommits, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: context.issue.number,
+              per_page: 100
+            });
+
+            const invalid = [];
+            for (const c of commits) {
+              const headline = c.commit.message.split('\n')[0];
+              if (headline.startsWith('Merge ') || headline.startsWith('Revert ')) continue;
+              if (!regex.test(headline)) {
+                invalid.push(`- \`${c.sha.slice(0, 7)}\`: \`${headline}\``);
+              }
+            }
+
+            if (invalid.length > 0) {
+              core.setOutput('invalid_commits', invalid.join('\n'));
+              core.setFailed(`Found ${invalid.length} commit(s) that do not follow type(scope): description`);
+            }
+
+      - name: Manage Commit History Comment
+        if: always()
+        continue-on-error: true
+        uses: actions/github-script@v9
+        env:
+          INVALID_COMMITS: ${{ steps.lint_commits.outputs.invalid_commits }}
+        with:
+          script: |
+            const marker = '### ❌ Invalid Commit Message Format';
+            const types = process.env.ALLOWED_TYPES.trim().split('\n').map(t => `\`${t.trim()}\``).join(', ');
+            const scopes = process.env.ALLOWED_SCOPES.trim().split('\n').map(s => `\`${s.trim()}\``).join(', ');
+            const invalidList = process.env.INVALID_COMMITS || '';
+
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+            });
+            const botComment = comments.find(c => c.user.type === 'Bot' && c.body.includes(marker));
+
+            if ('${{ steps.lint_commits.outcome }}' === 'failure') {
+              const body = [
+                marker,
+                '',
+                'Every commit in this PR must follow `type(scope): description` (e.g. `feat(player): add wall jump`).',
+                '',
+                '**Invalid commits:**',
+                invalidList,
+                '',
+                `* **Allowed types:** ${types}`,
+                `* **Allowed scopes:** ${scopes}`,
+                '',
+                '#### How to fix in terminal',
+                '1. **Only the latest commit:**',
+                '   ```bash',
+                '   git commit --amend -m "type(scope): description"',
+                '   git push --force-with-lease',
+                '   ```',
+                '2. **Older commits:**',
+                '   ```bash',
+                '   git rebase -i origin/main',
+                '   ```',
+                '   Change `pick` to `reword` next to each bad commit, save and close, edit the message(s), save and close, then push:',
+                '   ```bash',
+                '   git push --force-with-lease',
+                '   ```',
+                '   If anything goes sideways mid-rebase, cancel with `git rebase --abort`.'
+              ].join('\n');
+
+              if (botComment) {
+                await github.rest.issues.updateComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  comment_id: botComment.id,
+                  body
+                });
+              } else {
+                await github.rest.issues.createComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: context.issue.number,
+                  body
+                });
+              }
+            } else if (botComment) {
+              await github.rest.issues.deleteComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: botComment.id
+              });
+            }
