@@ -148,7 +148,7 @@ jobs:
         uses: orhun/git-cliff-action@v4
         with:
           config: .github/config/cliff.toml
-          args: --tag ${{ inputs.select-version }} --strip header
+          args: --latest --tag ${{ inputs.select-version }} --strip header
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPO: ${{ github.repository }}
