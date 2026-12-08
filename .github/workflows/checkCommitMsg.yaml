@@ -4,41 +4,8 @@ on:
     types: [opened, edited, synchronize, reopened]
 
 env:
-  ALLOWED_TYPES: |
-    feat
-    add
-    fix
-    patch
-    quickfix
-    perf
-    ui
-    text
-    controls
-    lang
-    docs
-    chore
-    maintenance
-    refactor
-    script
-    logic
-    physics
-    assets
-    textures
-    graphics
-    settings
-    ci
-  ALLOWED_SCOPES: |
-    world
-    player
-    entities
-    movement
-    shader
-    ui
-    hud
-    workflows
-    docs
-    repo
-    resource
+  CONFIG_DIR: .github/config/
+  COMMIT_RULES_FILE: commitRules.json
 
 jobs:
   checkCommitHistory:
@@ -53,8 +20,23 @@ jobs:
         uses: actions/github-script@v9
         with:
           script: |
-            const types = process.env.ALLOWED_TYPES.trim().split('\n').map(t => t.trim()).filter(Boolean);
-            const scopes = process.env.ALLOWED_SCOPES.trim().split('\n').map(s => s.trim()).filter(Boolean);
+            const dir = process.env.CONFIG_DIR.replace(/\/+$/, '');
+            const file = process.env.COMMIT_RULES_FILE.replace(/^\/+/, '');
+            const rulesPath = `${dir}/${file}`;
+
+            const { data } = await github.rest.repos.getContent({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              path: rulesPath,
+              ref: context.payload.pull_request.base.ref,
+            });
+            const { types, scopes } = JSON.parse(
+              Buffer.from(data.content, 'base64').toString('utf8')
+            );
+
+            core.setOutput('allowed_types', types.map(t => `\`${t}\``).join(', '));
+            core.setOutput('allowed_scopes', scopes.map(s => `\`${s}\``).join(', '));
+
             const regex = new RegExp(`^(${types.join('|')})\\((${scopes.join('|')})\\): .+`);
 
             const commits = await github.paginate(github.rest.pulls.listCommits, {
@@ -84,11 +66,14 @@ jobs:
         uses: actions/github-script@v9
         env:
           INVALID_COMMITS: ${{ steps.lint_commits.outputs.invalid_commits }}
+          ALLOWED_TYPES: ${{ steps.lint_commits.outputs.allowed_types }}
+          ALLOWED_SCOPES: ${{ steps.lint_commits.outputs.allowed_scopes }}
+          LINT_OUTCOME: ${{ steps.lint_commits.outcome }}
         with:
           script: |
             const marker = '### ❌ Invalid Commit Message Format';
-            const types = process.env.ALLOWED_TYPES.trim().split('\n').map(t => `\`${t.trim()}\``).join(', ');
-            const scopes = process.env.ALLOWED_SCOPES.trim().split('\n').map(s => `\`${s.trim()}\``).join(', ');
+            const types = process.env.ALLOWED_TYPES || '';
+            const scopes = process.env.ALLOWED_SCOPES || '';
             const invalidList = process.env.INVALID_COMMITS || '';
 
             const { data: comments } = await github.rest.issues.listComments({
@@ -98,7 +83,7 @@ jobs:
             });
             const botComment = comments.find(c => c.user.type === 'Bot' && c.body.includes(marker));
 
-            if ('${{ steps.lint_commits.outcome }}' === 'failure') {
+            if (process.env.LINT_OUTCOME === 'failure') {
               const body = [
                 marker,
                 '',
