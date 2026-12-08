@@ -18,9 +18,11 @@ jobs:
           startsWith(github.head_ref, 'refactor/') ||
           startsWith(github.head_ref, 'ci/') ||
           startsWith(github.head_ref, 'workflow/')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          ASSOC="${{ github.event.pull_request.author_association }}"
-          if [[ "$ASSOC" != "OWNER" && "$ASSOC" != "MEMBER" && "$ASSOC" != "COLLABORATOR" ]]; then
+          PERM=$(gh api "repos/${{ github.repository }}/collaborators/${{ github.actor }}/permission" --jq '.permission' 2>/dev/null || echo "none")
+          if [[ "$PERM" != "admin" && "$PERM" != "maintain" && "$PERM" != "write" ]]; then
             echo "::error::Only repository owners or maintainers can use these branches (e.g. chore/*, maintenance/*, ci/*)"
             exit 1
           fi
