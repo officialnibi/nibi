@@ -2,13 +2,13 @@ name: Verify Godot Project Code
 on:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   verify:
     name: Verify Godot Code
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pull-requests: write
     container:
       image: barichello/godot-ci:4.7.2
     steps:
@@ -34,47 +34,19 @@ jobs:
             exit 1
           fi
 
-      - name: Manage Godot Error Comment on PR
+      - name: Save PR metadata & error log for commenter
         if: always()
-        continue-on-error: true
-        uses: actions/github-script@v9
+        run: |
+          mkdir -p pr-result
+          echo "${{ github.event.pull_request.number }}" > pr-result/pr_number.txt
+          if [ -f errors.txt ]; then
+            cp errors.txt pr-result/errors.txt
+          fi
+
+      - name: Upload check result artifact
+        if: always()
+        uses: actions/upload-artifact@v7
         with:
-          script: |
-            const fs = require('fs');
-            const marker = '### ❌ Godot Project Check Failed';
-            const { data: comments } = await github.rest.issues.listComments({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.issue.number,
-            });
-            const botComment = comments.find(c => c.user.type === 'Bot' && c.body.includes(marker));
-
-            if ('${{ steps.godot_check.outcome }}' === 'failure') {
-              const errors = fs.existsSync('errors.txt')
-                ? fs.readFileSync('errors.txt', 'utf8').slice(0, 6000)
-                : 'Check the workflow logs for details.';
-
-              const body = `${marker}\n\nGodot found errors while importing scenes/resources or checking \`.gd\` scripts:\n\n\`\`\`text\n${errors.trim()}\n\`\`\`\n\n*Fix the errors above and push a new commit to re-run this check.*`;
-
-              if (botComment) {
-                await github.rest.issues.updateComment({
-                  owner: context.repo.owner,
-                  repo: context.repo.repo,
-                  comment_id: botComment.id,
-                  body
-                });
-              } else {
-                await github.rest.issues.createComment({
-                  owner: context.repo.owner,
-                  repo: context.repo.repo,
-                  issue_number: context.issue.number,
-                  body
-                });
-              }
-            } else if (botComment) {
-              await github.rest.issues.deleteComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                comment_id: botComment.id
-              });
-            }
+          name: godot-check-result
+          path: pr-result/
+          retention-days: 1
