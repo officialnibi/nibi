@@ -1,3 +1,5 @@
-Copyright © 2026 SolRifter. All rights reserved.
+Copyright © 2026 nibi. All rights reserved.
 
-This source code and assets are publicly visible for viewing and evaluation process only. No permission is granted to copy, modify, distribute, sublicense or use this project game or any portion of it in any project without explicit perimission from the copyright holder.
+You may view, copy the source code for the game only. No permission is granted to distribute, sublicense or use this project or any portion of it (e.g. assets, game code, game files, build version files) in any project without explicit permission from the copyright holder.
+
+THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
