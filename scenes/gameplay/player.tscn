@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bbgwbcikyde2w"]
 
-[ext_resource type="Script" uid="uid://dwdgs35f8xsnv" path="res://scripts/player/components/playerMovement.gd" id="1_0j0ot"]
+[ext_resource type="Script" uid="uid://dwdgs35f8xsnv" path="res://scripts/player/components/movement.gd" id="1_0j0ot"]
 [ext_resource type="AnimationLibrary" uid="uid://x8dq7b04gnj0" path="res://resources/assets/animations/player/Player.res" id="2_1fndr"]
 [ext_resource type="PackedScene" uid="uid://b6q3y0fnu4uwl" path="res://scenes/components/player/dash.tscn" id="4_xwg0q"]
 [ext_resource type="PackedScene" uid="uid://vbkcf463paxq" path="res://scenes/components/player/burstDash.tscn" id="5_efdaw"]
