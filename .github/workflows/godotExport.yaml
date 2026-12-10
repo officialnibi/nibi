@@ -1,45 +1,31 @@
-name: Godot 4.7.2 Export
-run-name: Export nibi (${{ inputs.select-version }})
-
-env:
-  GODOT_VERSION: 4.7.2
-  GODOT_PROJECT_LOCATION: project.godot
-  EXPORT_DIR: bin/
-  EXPORT_DIR_ANDROID: bin/android
-  EXPORT_DIR_MACOS: bin/macos
-  EXPORT_DIR_WINDOWS: bin/windows
-  EXPORT_DIR_HTML: bin/html
-  APPLICATION_NAME: nibi
-
+name: Draft Release
+run-name: Draft nibi (${{ inputs.select-version }})
 
 on:
   workflow_dispatch:
     inputs:
       select-version:
-        description: "Version tag (e.g. v0.1.4 / v0.0.1-dev)"
+        description: "Version tag (e.g. v0.1.0)"
         required: true
         default: "v0.0.0"
         type: string
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   publishRelease:
     name: Publish Draft Release
-    if: always() && github.ref == 'refs/heads/main' && (needs.build.result == 'success' || needs.build.result == 'skipped')
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout repo
         uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
-
-      - name: Download all built artifacts
-        uses: actions/download-artifact@v7
-        with:
-          path: ${{ env.EXPORT_DIR }}
-          merge-multiple: true
+          persist-credentials: false
 
       - name: Generate Changelog
         id: cliff
@@ -50,7 +36,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPO: ${{ github.repository }}
-      
+
       - name: Create Draft for Public Release Section
         uses: softprops/action-gh-release@v3.0.5
         with:
@@ -58,7 +44,6 @@ jobs:
           name: ${{ inputs.select-version }}
           draft: true
           generate_release_notes: false
-          fail_on_unmatched_files: false
           body: |
             > [!IMPORTANT]
             > **This version is ${{ inputs.select-version }}**!
@@ -68,8 +53,3 @@ jobs:
             ---
 
             ${{ steps.cliff.outputs.content }}
-          files: |
-            bin/nibi-windows.zip
-            bin/nibi-android.apk
-            bin/nibi-macos.zip
-            bin/nibi-html.zip
