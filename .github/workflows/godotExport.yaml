@@ -15,28 +15,8 @@ env:
 on:
   workflow_dispatch:
     inputs:
-      build-windows:
-        description: "Build Windows (.exe)"
-        required: true
-        default: true
-        type: boolean
-      build-android:
-        description: "Build Android (.apk)"
-        required: true
-        default: false
-        type: boolean
-      build-macos:
-        description: "Build macOS (.zip)"
-        required: true
-        default: false
-        type: boolean
-      build-html:
-        description: "Build HTML / Web"
-        required: true
-        default: false
-        type: boolean
       select-version:
-        description: "Announce the version (e.g. vx.x.x)"
+        description: "Version tag (e.g. v0.1.4 / v0.0.1-dev)"
         required: true
         default: "v0.0.0"
         type: string
@@ -45,90 +25,8 @@ permissions:
   contents: write
 
 jobs:
-  build:
-    name: Export-${{ matrix.platform }}
-    runs-on: ubuntu-latest
-    container:
-      image: barichello/godot-ci:4.7.2
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - platform: Windows
-            input_key: build-windows
-            preset: "Windows Desktop"
-            export_dir: EXPORT_DIR_WINDOWS
-            ext: exe
-            cmd: export-release
-          - platform: Android
-            input_key: build-android
-            preset: "Android"
-            export_dir: EXPORT_DIR_ANDROID
-            ext: apk
-            cmd: export-debug
-          - platform: macOS
-            input_key: build-macos
-            preset: "macOS"
-            export_dir: EXPORT_DIR_MACOS
-            ext: zip
-            cmd: export-release
-          - platform: HTML
-            input_key: build-html
-            preset: "Web"
-            export_dir: EXPORT_DIR_HTML
-            ext: html
-            cmd: export-release
-    steps:
-      - name: Checkout repo
-        if: inputs[matrix.input_key] == true
-        uses: actions/checkout@v7.0.1
-        with:
-          fetch-depth: 0
-      
-      - name: Setup container dependencies & export templates
-        if: inputs[matrix.input_key] == true
-        run: |
-          apt-get update && apt-get install -y --no-install-recommends libfontconfig1 curl xz-utils ca-certificates jq zip
-          mkdir -p ~/.local/share/godot ~/.config
-          TEMPLATE_DIR=$(find / -type d -name "export_templates" 2>/dev/null | head -n 1)
-          ln -sfn "$TEMPLATE_DIR" ~/.local/share/godot/export_templates
-          ln -sfn /root/.config/godot ~/.config/godot
-
-      - name: Import project assets
-        if: inputs[matrix.input_key] == true
-        run: godot --headless --import
-
-      - name: Export and Package ${{ matrix.platform }}
-        if: inputs[matrix.input_key] == true
-        run: |
-          OUT_DIR="${{ env[matrix.export_dir] }}"
-          APP_OUT="$OUT_DIR/${{ env.APPLICATION_NAME }}.${{ matrix.ext }}"
-          mkdir -p "$OUT_DIR"
-
-          if [ "${{ matrix.platform }}" = "HTML" ]; then
-            godot --headless --${{ matrix.cmd }} "${{ matrix.preset }}" "$OUT_DIR/index.html"
-            (cd "$OUT_DIR" && zip -r "../${{ env.APPLICATION_NAME }}-html.zip" .)
-          elif [ "${{ matrix.platform }}" = "Windows" ]; then
-            godot --headless --${{ matrix.cmd }} "${{ matrix.preset }}" "$APP_OUT"
-            (cd "${{ env.EXPORT_DIR }}" && zip -r "${{ env.APPLICATION_NAME }}-windows.zip" windows/)
-          elif [ "${{ matrix.platform }}" = "Android" ]; then
-            godot --headless --${{ matrix.cmd }} "${{ matrix.preset }}" "$APP_OUT"
-            cp "$APP_OUT" "${{ env.EXPORT_DIR }}${{ env.APPLICATION_NAME }}-android.apk"
-          elif [ "${{ matrix.platform }}" = "macOS" ]; then
-            godot --headless --${{ matrix.cmd }} "${{ matrix.preset }}" "$APP_OUT"
-            cp "$APP_OUT" "${{ env.EXPORT_DIR }}${{ env.APPLICATION_NAME }}-macos.zip"
-          fi
-
-      - name: Upload ${{ matrix.platform }} build
-        if: inputs[matrix.input_key] == true
-        uses: actions/upload-artifact@v7
-        with:
-          name: ${{ env.APPLICATION_NAME }}-${{ matrix.platform }}-${{ inputs.select-version }}
-          path: ${{ env.EXPORT_DIR }}${{ env.APPLICATION_NAME }}-*
-
   publishRelease:
     name: Publish Draft Release
-    needs: build
     if: always() && github.ref == 'refs/heads/main' && (needs.build.result == 'success' || needs.build.result == 'skipped')
     runs-on: ubuntu-latest
     steps:
