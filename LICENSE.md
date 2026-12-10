@@ -1,0 +1,5 @@
+You may view, copy the source code and contribute. You may have a fan version distributed that doesn't use any of the original assets and game files but modifications or alterations are allowed; you must state the original copy in the game description or release notes and make it clear that it is unofficial alongside a copyright notice. No permission is granted to sell and/or distribute the original (except you may sell your community-made/fan-made build of the project), no permission for sublicense or use this project or any portion of it (e.g. assets, game files, build version files) without explicit permission from the copyright holder.
+
+Community-made builds made are accepted as long as they follow the guidelines. Distributions with your own copy are allowed as long as you follow the guidelines of the project and give clear credit to the original, code and ideas can be modified to your desire. By submitting anything to this project, you let nibi use, edit and re-license it in any version of the game.
+
+© nibi
