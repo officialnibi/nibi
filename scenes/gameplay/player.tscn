@@ -88,8 +88,10 @@ _data = {
 &"RESET": SubResource("Animation_hrnqq")
 }
 
-[node name="Player" type="CharacterBody2D" unique_id=1651315057]
+[node name="Player" type="CharacterBody2D" unique_id=1651315057 node_paths=PackedStringArray("PlayerSprite", "AnimPlayer")]
 script = ExtResource("1_0j0ot")
+PlayerSprite = NodePath("Sprite2D")
+AnimPlayer = NodePath("AnimationPlayer")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=602048993]
 region_enabled = true
