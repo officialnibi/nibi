@@ -7,6 +7,6 @@
     ],
     "scopes": [
         "world", "player", "entities", "movement", "shader", "ui", "hud",
-        "workflows", "docs", "repo", "resource"
+        "workflows", "docs", "repo", "resource", "music", "sfx"
     ]
 }
