@@ -1,5 +1,7 @@
 extends CharacterBody2D
+class_name PlayerMovement
 
+@export var PlayerConfig: PlayerData
 
 @export var PlayerSprite: Sprite2D
 @export var AnimPlayer: AnimationPlayer
@@ -20,9 +22,9 @@ func _physics_process(delta: float) -> void:
 	if direction:
 		velocity.x = direction * SPEED
 		PlayerSprite.flip_h = direction > 0
-		AnimPlayer.play("Player/Walk")
+		AnimPlayer.play(PlayerConfig.ANIM_WALK)
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
-		AnimPlayer.play("Player/Idle")
+		AnimPlayer.play(PlayerConfig.ANIM_IDLE)
 
 	move_and_slide()
