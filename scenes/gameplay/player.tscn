@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dwdgs35f8xsnv" path="res://scripts/player/components/movement.gd" id="1_0j0ot"]
 [ext_resource type="AnimationLibrary" uid="uid://x8dq7b04gnj0" path="res://resources/assets/animations/player/Player.res" id="2_1fndr"]
 [ext_resource type="Script" uid="uid://dmp1pgkigo7o6" path="res://scripts/player/data/playerData.gd" id="2_q4xlb"]
+[ext_resource type="PackedScene" uid="uid://bh63vjl0owh44" path="res://scenes/components/player/look.tscn" id="4_pkefj"]
 [ext_resource type="PackedScene" uid="uid://b6q3y0fnu4uwl" path="res://scenes/components/player/dash.tscn" id="4_xwg0q"]
 [ext_resource type="PackedScene" uid="uid://vbkcf463paxq" path="res://scenes/components/player/burstDash.tscn" id="5_efdaw"]
 [ext_resource type="PackedScene" uid="uid://cj7k60xugix6g" path="res://scenes/components/player/doubleJump.tscn" id="6_7j5wu"]
@@ -126,6 +127,8 @@ target_position = Vector2(11, 0)
 
 [node name="Abilities" type="Node2D" parent="." unique_id=1560526219]
 
+[node name="Look" parent="Abilities" unique_id=2002646626 instance=ExtResource("4_pkefj")]
+
 [node name="Dash" parent="Abilities" unique_id=203816601 instance=ExtResource("4_xwg0q")]
 
 [node name="BurstDash" parent="Abilities" unique_id=148691558 instance=ExtResource("5_efdaw")]
@@ -149,3 +152,5 @@ target_position = Vector2(11, 0)
 [node name="Sanity" parent="Meters" unique_id=1274121731 instance=ExtResource("13_e0m2s")]
 
 [node name="Hallucination" parent="Meters" unique_id=2057334841 instance=ExtResource("11_hkk1c")]
+
+[connection signal="ready" from="." to="." method="_on_ready"]

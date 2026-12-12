@@ -10,7 +10,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("Look Up"):
-		pass
+		print("Looked up")
 	
 	if Input.is_action_just_released("Look Down"):
-		pass
+		print("Looked down")
