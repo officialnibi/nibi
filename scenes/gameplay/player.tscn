@@ -127,7 +127,8 @@ target_position = Vector2(11, 0)
 
 [node name="Abilities" type="Node2D" parent="." unique_id=1560526219]
 
-[node name="Look" parent="Abilities" unique_id=2002646626 instance=ExtResource("4_pkefj")]
+[node name="Look" parent="Abilities" unique_id=2002646626 node_paths=PackedStringArray("playerMovement") instance=ExtResource("4_pkefj")]
+playerMovement = NodePath("../..")
 
 [node name="Dash" parent="Abilities" unique_id=203816601 instance=ExtResource("4_xwg0q")]
 
