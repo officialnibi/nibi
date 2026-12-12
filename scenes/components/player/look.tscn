@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bh63vjl0owh44"]
+
+[ext_resource type="Script" uid="uid://ceffr5frsp688" path="res://scripts/player/components/look.gd" id="1_ags34"]
+[ext_resource type="Resource" uid="uid://r3nu8f0mmaow" path="res://scripts/player/resources/playerData.tres" id="2_b240x"]
+
+[node name="Look" type="Node2D" unique_id=2002646626]
+script = ExtResource("1_ags34")
+PlayerConfig = ExtResource("2_b240x")
+
+[node name="LookCooldown" type="Timer" parent="." unique_id=44751914]
+wait_time = 0.1
