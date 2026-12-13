@@ -127,9 +127,10 @@ PlayerConfig = ExtResource("5_efdaw")
 Player = NodePath("..")
 AnimPlayer = NodePath("../AnimationPlayer")
 
-[node name="Look" parent="States" unique_id=2002646626 node_paths=PackedStringArray("Player", "PlayerConfigStates") instance=ExtResource("4_pkefj")]
+[node name="Look" parent="States" unique_id=2002646626 node_paths=PackedStringArray("Player", "PlayerConfigStates", "PlayerCamera") instance=ExtResource("4_pkefj")]
 Player = NodePath("../..")
 PlayerConfigStates = NodePath("..")
+PlayerCamera = NodePath("../../Camera2D")
 
 [node name="Jump" parent="States" unique_id=504412387 node_paths=PackedStringArray("Player", "PlayerConfigStates") instance=ExtResource("5_7j5wu")]
 Player = NodePath("../..")
@@ -142,6 +143,10 @@ PlayerConfigStates = NodePath("..")
 [node name="Life" parent="Meters" unique_id=1694782462 instance=ExtResource("10_7j5wu")]
 
 [node name="InputKeys" parent="." unique_id=1636610857 instance=ExtResource("12_hkk1c")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=260042346]
+zoom = Vector2(2, 2)
+position_smoothing_speed = 8.0
 
 [connection signal="JumpPressed" from="InputKeys" to="States" method="_onJumpPressed"]
 [connection signal="JumpPressed" from="InputKeys" to="States/Jump" method="_onJumpPressed"]
