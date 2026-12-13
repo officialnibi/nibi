@@ -30,3 +30,5 @@ one_shot = true
 [node name="JumpCoyoteDuration" type="Timer" parent="." unique_id=921023272]
 wait_time = 0.1
 one_shot = true
+
+[connection signal="timeout" from="JumpDuration" to="." method="_onJumpDurationTimeout"]
