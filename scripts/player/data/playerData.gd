@@ -50,3 +50,5 @@ const CONST_VALID_STATE_TRANSITION: Dictionary = {
 @export_group("Anim")
 @export var ANIM_IDLE: StringName = &"Player/Idle"
 @export var ANIM_WALK: StringName = &"Player/Walk"
+@export var ANIM_LOOKUP: StringName = &"Player/LookUp"
+@export var ANIM_LOOKDOWN: StringName = &"Player/LookDown"

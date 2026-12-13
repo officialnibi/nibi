@@ -28,6 +28,10 @@ func PaintAnimSprite():
 			AnimPlayer.play(PlayerConfig.ANIM_IDLE)
 		PlayerData.ENUM_STATE.MOVE:
 			AnimPlayer.play(PlayerConfig.ANIM_WALK)
+		PlayerData.ENUM_STATE.LOOK_UP:
+			AnimPlayer.play(PlayerConfig.ANIM_LOOKUP)
+		PlayerData.ENUM_STATE.LOOK_DOWN:
+			AnimPlayer.play(PlayerConfig.ANIM_LOOKDOWN)
 
 func ReturnToPreviousState() -> void:
 	SetState(previousState)
