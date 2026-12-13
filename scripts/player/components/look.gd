@@ -19,10 +19,13 @@ func _process(delta: float) -> void:
 
 	# BASE LOOK UP / LOOK DOWN
 	if PlayerConfigStates.currentState == PlayerData.ENUM_STATE.LOOK_UP:
+		# !! MAY PLAN TO REMOVE IF IT BREAKS MOVING PLATFORMS (PLAYER.VELOCITY.X = 0.0)
+		Player.velocity.x = 0.0
 		targetOffsetY = -LOOK_OFFSET_Y
 		if Input.is_action_just_released("Look Up"):
 			EndLook()
 	elif PlayerConfigStates.currentState == PlayerData.ENUM_STATE.LOOK_DOWN:
+		Player.velocity.x = 0.0
 		targetOffsetY = LOOK_OFFSET_Y
 		if Input.is_action_just_released("Look Down"):
 			EndLook()
@@ -39,14 +42,16 @@ func EndLook() -> void:
 	PlayerConfigStates.ReturnToPreviousState()
 
 func _onLookUpPressed() -> void:
-	if LookCooldownTimer.is_stopped():
+	if LookCooldownTimer.is_stopped() and Player.is_on_floor() and Input.get_axis("Left", "Right") == 0:
 		PlayerConfigStates.SetState(PlayerData.ENUM_STATE.LOOK_UP)
-		TimerStart()
+		if PlayerConfigStates.currentState == PlayerData.ENUM_STATE.LOOK_UP:
+			TimerStart()
 
 func _onLookDownPressed() -> void:
-	if LookCooldownTimer.is_stopped():
+	if LookCooldownTimer.is_stopped() and Player.is_on_floor() and Input.get_axis("Left", "Right") == 0:
 		PlayerConfigStates.SetState(PlayerData.ENUM_STATE.LOOK_DOWN)
-		TimerStart()
+		if PlayerConfigStates.currentState == PlayerData.ENUM_STATE.LOOK_DOWN:
+			TimerStart()
 
 func _onLookDurationTimeout() -> void:
 	EndLook()
