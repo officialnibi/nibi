@@ -10,7 +10,7 @@ LookCooldownTimer = NodePath("LookCooldownTimer")
 LookDurationTimer = NodePath("LookDurationTimer")
 
 [node name="LookCooldownTimer" type="Timer" parent="." unique_id=44751914]
-wait_time = 0.1
+wait_time = 0.05
 one_shot = true
 
 [node name="LookDurationTimer" type="Timer" parent="." unique_id=1895417299]
