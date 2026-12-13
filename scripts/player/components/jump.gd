@@ -11,7 +11,9 @@ class_name PlayerJump
 @export var JumpCooldownTimer: Timer
 @export var JumpBufferDurationTimer: Timer
 @export var JumpCoyoteDurationTimer: Timer
-@export var RayDown: RayCast2D
+
+@export_group("Variables")
+@export var wasOnFloor: bool = false
 
 # MAX: -200.0 UPWARDS; MIN: -100.0 UPWARDS
 const JUMP_VELOCITY: float = -200.0
@@ -19,16 +21,16 @@ const JUMP_CUT_MULTIPLIER: float = 0.5
 
 func _physics_process(delta: float) -> void:
 	# COYOTE JUMP TRIGGER
-	if not Player.is_on_floor() and RayDown.is_colliding() and Player.velocity.y >= 0.0:
-		if JumpCoyoteDurationTimer.is_stopped():
-			JumpCoyoteDurationTimer.start()
-			print("e")
+	if wasOnFloor and not Player.is_on_floor() and Player.velocity.y >= 0.0:
+		JumpCoyoteDurationTimer.start()
 
 	# JUMP BUFFER TRIGGER
-	if not JumpBufferDurationTimer.is_stopped() and Player.is_on_floor() and Player.velocity.y == 0.0:
+	if not wasOnFloor and Player.is_on_floor() and not JumpBufferDurationTimer.is_stopped():
+		JumpBufferDurationTimer.stop()
 		if JumpCooldownTimer.is_stopped():
-			JumpBufferDurationTimer.stop()
 			StateJump(delta)
+
+	wasOnFloor = Player.is_on_floor()
 			
 	# BASE JUMP
 	if Input.is_action_just_released("Jump") and Player.velocity.y < 0.0:
@@ -73,5 +75,5 @@ func _onJumpPressed() -> void:
 		return
 
 	# JUMP BUFFER
-	if not Player.is_on_floor():
+	if not Player.is_on_floor() and Player.velocity.y > 0.0:
 		JumpBufferDurationTimer.start()

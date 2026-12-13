@@ -131,10 +131,9 @@ AnimPlayer = NodePath("../AnimationPlayer")
 Player = NodePath("../..")
 PlayerConfigStates = NodePath("..")
 
-[node name="Jump" parent="States" unique_id=504412387 node_paths=PackedStringArray("Player", "PlayerConfigStates", "RayDown") instance=ExtResource("5_7j5wu")]
+[node name="Jump" parent="States" unique_id=504412387 node_paths=PackedStringArray("Player", "PlayerConfigStates") instance=ExtResource("5_7j5wu")]
 Player = NodePath("../..")
 PlayerConfigStates = NodePath("..")
-RayDown = NodePath("../../Raycasts/RayD")
 
 [node name="Dash" parent="States" unique_id=203816601 instance=ExtResource("4_xwg0q")]
 
