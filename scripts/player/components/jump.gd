@@ -12,18 +12,20 @@ class_name PlayerJump
 @export var JumpBufferDurationTimer: Timer
 @export var JumpBufferCooldownTimer: Timer
 @export var JumpCoyoteDurationTimer: Timer
+@export var RayDown: RayCast2D
 
 # MAX: -200.0 UPWARDS; MIN: -100.0 UPWARDS
 const JUMP_VELOCITY: float = -200.0
 const JUMP_CUT_MULTIPLIER: float = 0.5
 
 func _physics_process(delta: float) -> void:
-	# JUMP BUFFER
-	if Input.is_action_just_pressed("Jump") and not Player.is_on_floor():
-		if JumpBufferCooldownTimer.is_stopped():
-			JumpBufferDurationTimer.start()
-			JumpBufferCooldownTimer.start()
+	# COYOTE JUMP TRIGGER
+	if not Player.is_on_floor() and RayDown.is_colliding() and Player.velocity.y >= 0.0:
+		if JumpCoyoteDurationTimer.is_stopped():
+			JumpCoyoteDurationTimer.start()
+			print("e")
 
+	# JUMP BUFFER TRIGGER
 	if not JumpBufferDurationTimer.is_stopped() and Player.is_on_floor() and Player.velocity.y == 0.0:
 		if JumpCooldownTimer.is_stopped():
 			JumpBufferDurationTimer.stop()
@@ -52,6 +54,7 @@ func TimerStart(_delta: float) -> void:
 	JumpCooldownTimer.start()
 	JumpBufferCooldownTimer.start()
 	# NO JUMP BUFFER DURATION TIMER DUE TO BUGS INVOLVING AUTO-JUMP
+	# NO JUMP COYOTE DURATION TIMER DUE TO COYOTE-TRIGGER ONLY BEING FALLING OFF A LEDGE 
 
 func StateJump(delta: float) -> void:
 	Player.velocity.y = JUMP_VELOCITY
@@ -63,3 +66,15 @@ func StateJumpLand(_delta: float) -> void:
 func _onJumpDurationTimeout() -> void:
 	if Player.velocity.y < 0.0:
 		Player.velocity.y *= JUMP_CUT_MULTIPLIER
+
+func _onJumpPressed() -> void:
+	# COYOTE JUMP
+	if not JumpCoyoteDurationTimer.is_stopped() and JumpCooldownTimer.is_stopped():
+		JumpCoyoteDurationTimer.stop()
+		StateJump(0.0)
+		return
+
+	# JUMP BUFFER
+	if not Player.is_on_floor() and JumpBufferCooldownTimer.is_stopped():
+		JumpBufferDurationTimer.start()
+		JumpBufferCooldownTimer.start()

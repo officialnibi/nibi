@@ -118,6 +118,9 @@ target_position = Vector2(-11, 0)
 [node name="RayR" type="RayCast2D" parent="Raycasts" unique_id=1112493646]
 target_position = Vector2(11, 0)
 
+[node name="RayD" type="RayCast2D" parent="Raycasts" unique_id=1605434711]
+target_position = Vector2(0, 6)
+
 [node name="States" type="Node2D" parent="." unique_id=1560526219 node_paths=PackedStringArray("Player", "AnimPlayer")]
 script = ExtResource("4_efdaw")
 PlayerConfig = ExtResource("5_efdaw")
@@ -128,9 +131,10 @@ AnimPlayer = NodePath("../AnimationPlayer")
 Player = NodePath("../..")
 PlayerConfigStates = NodePath("..")
 
-[node name="Jump" parent="States" unique_id=504412387 node_paths=PackedStringArray("Player", "PlayerConfigStates") instance=ExtResource("5_7j5wu")]
+[node name="Jump" parent="States" unique_id=504412387 node_paths=PackedStringArray("Player", "PlayerConfigStates", "RayDown") instance=ExtResource("5_7j5wu")]
 Player = NodePath("../..")
 PlayerConfigStates = NodePath("..")
+RayDown = NodePath("../../Raycasts/RayD")
 
 [node name="Dash" parent="States" unique_id=203816601 instance=ExtResource("4_xwg0q")]
 
@@ -141,3 +145,4 @@ PlayerConfigStates = NodePath("..")
 [node name="InputKeys" parent="." unique_id=1636610857 instance=ExtResource("12_hkk1c")]
 
 [connection signal="JumpPressed" from="InputKeys" to="States" method="_onJumpPressed"]
+[connection signal="JumpPressed" from="InputKeys" to="States/Jump" method="_onJumpPressed"]

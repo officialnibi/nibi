@@ -24,11 +24,11 @@ wait_time = 0.15
 one_shot = true
 
 [node name="JumpBufferCooldown" type="Timer" parent="." unique_id=247795903]
-wait_time = 0.1
+wait_time = 0.3
 one_shot = true
 
 [node name="JumpCoyoteDuration" type="Timer" parent="." unique_id=921023272]
-wait_time = 0.1
+wait_time = 0.15
 one_shot = true
 
 [connection signal="timeout" from="JumpDuration" to="." method="_onJumpDurationTimeout"]
