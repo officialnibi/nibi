@@ -10,7 +10,6 @@ class_name PlayerJump
 @export var JumpDurationTimer: Timer # ACTION-BASED TIMER
 @export var JumpCooldownTimer: Timer
 @export var JumpBufferDurationTimer: Timer
-@export var JumpBufferCooldownTimer: Timer
 @export var JumpCoyoteDurationTimer: Timer
 @export var RayDown: RayCast2D
 
@@ -29,7 +28,7 @@ func _physics_process(delta: float) -> void:
 	if not JumpBufferDurationTimer.is_stopped() and Player.is_on_floor() and Player.velocity.y == 0.0:
 		if JumpCooldownTimer.is_stopped():
 			JumpBufferDurationTimer.stop()
-			PlayerConfigStates.SetState(PlayerData.ENUM_STATE.JUMP)
+			StateJump(delta)
 			
 	# BASE JUMP
 	if Input.is_action_just_released("Jump") and Player.velocity.y < 0.0:
@@ -52,7 +51,6 @@ func _physics_process(delta: float) -> void:
 func TimerStart(_delta: float) -> void:
 	JumpDurationTimer.start()
 	JumpCooldownTimer.start()
-	JumpBufferCooldownTimer.start()
 	# NO JUMP BUFFER DURATION TIMER DUE TO BUGS INVOLVING AUTO-JUMP
 	# NO JUMP COYOTE DURATION TIMER DUE TO COYOTE-TRIGGER ONLY BEING FALLING OFF A LEDGE 
 
@@ -75,6 +73,5 @@ func _onJumpPressed() -> void:
 		return
 
 	# JUMP BUFFER
-	if not Player.is_on_floor() and JumpBufferCooldownTimer.is_stopped():
+	if not Player.is_on_floor():
 		JumpBufferDurationTimer.start()
-		JumpBufferCooldownTimer.start()
