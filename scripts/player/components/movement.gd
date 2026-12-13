@@ -14,6 +14,8 @@ const JUMP_VELOCITY: float = -200.0
 func SetState(state: PlayerData.ENUM_STATE) -> void:
 	if state == currentState:
 		return
+	if not PlayerData.CONST_VALID_STATE_TRANSITION.get(currentState, []).has(state):
+		return
 	currentState = state
 
 	match currentState:
@@ -51,9 +53,3 @@ func StateMove(_delta: float) -> void:
 
 	velocity.x = direction * SPEED
 	PlayerSprite.flip_h = direction > 0
-
-
-
-
-
-
