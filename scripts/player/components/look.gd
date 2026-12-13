@@ -11,7 +11,7 @@ extends Node
 @export var PlayerCamera: Camera2D
 
 const LOOK_OFFSET_Y: float = 48.0
-const CAM_PAN_SPEED: float = 160.0
+const CAM_PAN_SPEED: float = 80.0
 
 func _process(delta: float) -> void:
 	# CAMERA VARIABLE OFFSET TARGET
