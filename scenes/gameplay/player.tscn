@@ -119,7 +119,7 @@ target_position = Vector2(-11, 0)
 target_position = Vector2(11, 0)
 
 [node name="RayD" type="RayCast2D" parent="Raycasts" unique_id=1605434711]
-target_position = Vector2(0, 6)
+target_position = Vector2(0, 8)
 
 [node name="States" type="Node2D" parent="." unique_id=1560526219 node_paths=PackedStringArray("Player", "AnimPlayer")]
 script = ExtResource("4_efdaw")
