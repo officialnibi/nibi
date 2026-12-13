@@ -17,10 +17,30 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	if PlayerConfigStates.currentState != PlayerConfig.ENUM_STATE.IDLE:
-		return
-	if Input.is_action_just_pressed("Look Up"):
-		print("Looked up")
-	
-	if Input.is_action_just_pressed("Look Down"):
-		print("Looked down")
+	if PlayerConfigStates.currentState == PlayerData.ENUM_STATE.LOOK_UP:
+		if Input.is_action_just_released("Look Up"):
+			EndLook()
+	elif PlayerConfigStates.currentState == PlayerData.ENUM_STATE.LOOK_DOWN:
+		if Input.is_action_just_released("Look Down"):
+			EndLook()
+
+func TimerStart() -> void:
+	LookDurationTimer.start()
+	LookCooldownTimer.start()
+
+func EndLook() -> void:
+	LookDurationTimer.stop()
+	PlayerConfigStates.ReturnToPreviousState()
+
+func _onLookUpPressed() -> void:
+	if LookCooldownTimer.is_stopped():
+		PlayerConfigStates.SetState(PlayerData.ENUM_STATE.LOOK_UP)
+		TimerStart()
+
+func _onLookDownPressed() -> void:
+	if LookCooldownTimer.is_stopped():
+		PlayerConfigStates.SetState(PlayerData.ENUM_STATE.LOOK_DOWN)
+		TimerStart()
+
+func _onLookDurationTimeout() -> void:
+	EndLook()

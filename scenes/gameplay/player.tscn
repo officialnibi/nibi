@@ -150,3 +150,5 @@ position_smoothing_speed = 8.0
 
 [connection signal="JumpPressed" from="InputKeys" to="States" method="_onJumpPressed"]
 [connection signal="JumpPressed" from="InputKeys" to="States/Jump" method="_onJumpPressed"]
+[connection signal="LookDownPressed" from="InputKeys" to="States/Look" method="_onLookDownPressed"]
+[connection signal="LookUpPressed" from="InputKeys" to="States/Look" method="_onLookUpPressed"]

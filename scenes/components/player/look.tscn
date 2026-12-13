@@ -14,5 +14,7 @@ wait_time = 0.1
 one_shot = true
 
 [node name="LookDurationTimer" type="Timer" parent="." unique_id=1895417299]
-wait_time = 0.5
+wait_time = 5.0
 one_shot = true
+
+[connection signal="timeout" from="LookDurationTimer" to="." method="_onLookDurationTimeout"]
