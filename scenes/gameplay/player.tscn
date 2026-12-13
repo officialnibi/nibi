@@ -110,11 +110,6 @@ autoplay = &"Player/Idle"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1370368893]
 shape = SubResource("CircleShape2D_7n77a")
 
-[node name="Timers" type="Node" parent="." unique_id=635771224]
-
-[node name="CoyoteTime" type="Timer" parent="Timers" unique_id=855585951]
-wait_time = 0.1
-
 [node name="Raycasts" type="Node2D" parent="." unique_id=1451957889]
 
 [node name="RayL" type="RayCast2D" parent="Raycasts" unique_id=1168442038]

@@ -6,9 +6,20 @@ class_name PlayerJump
 @export var Player: PlayerMovement
 @export var PlayerConfigStates: PlayerStates
 
+@export_group("Nodes")
+@export var JumpDurationTimer: Timer
+@export var JumpCooldownTimer: Timer
+@export var JumpBufferDurationTimer: Timer
+@export var JumpBufferCooldownTimer: Timer
+@export var JumpCoyoteDurationTimer: Timer
+
 const JUMP_VELOCITY: float = -200.0
+const JUMP_CUT_MULTIPLIER: float = 0.5
 
 func _physics_process(delta: float) -> void:
+	if Input.is_action_just_released("Jump") and Player.velocity.y < 0.0:
+		Player.velocity.y *= JUMP_CUT_MULTIPLIER
+		
 	if PlayerConfigStates.currentState != PlayerData.ENUM_STATE.JUMP:
 		return
 
