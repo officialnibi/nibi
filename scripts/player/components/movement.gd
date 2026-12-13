@@ -23,8 +23,6 @@ func _physics_process(delta: float) -> void:
 			StateIdle(delta)
 		PlayerConfig.ENUM_STATE.MOVE:
 			StateMove(delta)
-		PlayerConfig.ENUM_STATE.JUMP:
-			JumpState.StateJump(delta)
 
 	move_and_slide()
 

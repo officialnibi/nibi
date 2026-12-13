@@ -8,13 +8,17 @@ class_name PlayerJump
 
 const JUMP_VELOCITY: float = -200.0
 
-func StateJump(_delta: float) -> void:
-	if Player.is_on_floor():
-		Player.velocity.y = JUMP_VELOCITY
-	if PlayerConfigStates.currentState == PlayerData.ENUM_STATE.JUMP and Player.is_on_floor():
-		PlayerConfigStates.SetState(PlayerData.ENUM_STATE.IDLE)
+func _physics_process(delta: float) -> void:
+	if PlayerConfigStates.currentState != PlayerData.ENUM_STATE.JUMP:
+		return
 
-	var direction: float = Input.get_axis("Left", "Right")
-	Player.velocity.x = direction * Player.SPEED
-	if direction:
-		Player.PlayerSprite.flip_h = direction > 0
+	if Player.is_on_floor() and Player.velocity.y == 0.0:
+		StateJump(delta)
+	if Player.is_on_floor():
+		StateJumpLand(delta)
+
+func StateJump(_delta: float) -> void:
+	Player.velocity.y = JUMP_VELOCITY
+
+func StateJumpLand(_delta: float) -> void:
+	PlayerConfigStates.ReturnToPreviousState()
