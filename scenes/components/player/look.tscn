@@ -9,3 +9,4 @@ PlayerConfig = ExtResource("2_b240x")
 
 [node name="LookCooldown" type="Timer" parent="." unique_id=44751914]
 wait_time = 0.1
+one_shot = true
