@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://8v0uxluvoex8"]
+
+[ext_resource type="Script" uid="uid://c1dnduh2knaef" path="res://scripts/player/components/jump.gd" id="1_2wu0t"]
+[ext_resource type="Resource" uid="uid://r3nu8f0mmaow" path="res://scripts/player/resources/playerData.tres" id="2_ai5d3"]
+
+[node name="Jump" type="Node2D" unique_id=504412387 node_paths=PackedStringArray("JumpDurationTimer", "JumpCooldownTimer", "JumpBufferDurationTimer", "JumpCoyoteDurationTimer")]
+script = ExtResource("1_2wu0t")
+PlayerConfig = ExtResource("2_ai5d3")
+JumpDurationTimer = NodePath("JumpDuration")
+JumpCooldownTimer = NodePath("JumpCooldown")
+JumpBufferDurationTimer = NodePath("JumpBufferDuration")
+JumpCoyoteDurationTimer = NodePath("JumpCoyoteDuration")
+
+[node name="JumpDuration" type="Timer" parent="." unique_id=340810630]
+one_shot = true
+
+[node name="JumpCooldown" type="Timer" parent="." unique_id=1790530336]
+wait_time = 0.25
+one_shot = true
+
+[node name="JumpBufferDuration" type="Timer" parent="." unique_id=1758419653]
+wait_time = 0.08
+one_shot = true
+
+[node name="JumpCoyoteDuration" type="Timer" parent="." unique_id=921023272]
+wait_time = 0.18
+one_shot = true
+
+[connection signal="timeout" from="JumpDuration" to="." method="_onJumpDurationTimeout"]

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bmhsp5q2exduo"]
+
+[ext_resource type="Script" uid="uid://dcjj3uhpr2022" path="res://scripts/player/components/inputKeys.gd" id="1_svgal"]
+
+[node name="InputKeys" type="Node2D" unique_id=1636610857]
+script = ExtResource("1_svgal")

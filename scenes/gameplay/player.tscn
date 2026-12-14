@@ -1,18 +1,19 @@
 [gd_scene format=3 uid="uid://bbgwbcikyde2w"]
 
-[ext_resource type="Script" uid="uid://dwdgs35f8xsnv" path="res://scripts/player/components/playerMovement.gd" id="1_0j0ot"]
+[ext_resource type="Script" uid="uid://dwdgs35f8xsnv" path="res://scripts/player/components/movement.gd" id="1_0j0ot"]
 [ext_resource type="AnimationLibrary" uid="uid://x8dq7b04gnj0" path="res://resources/assets/animations/player/Player.res" id="2_1fndr"]
+[ext_resource type="Script" uid="uid://dmp1pgkigo7o6" path="res://scripts/player/data/playerData.gd" id="2_q4xlb"]
+[ext_resource type="Script" uid="uid://xa5rqprjev6s" path="res://scripts/player/components/states.gd" id="4_efdaw"]
+[ext_resource type="PackedScene" uid="uid://bh63vjl0owh44" path="res://scenes/components/player/look.tscn" id="4_pkefj"]
 [ext_resource type="PackedScene" uid="uid://b6q3y0fnu4uwl" path="res://scenes/components/player/dash.tscn" id="4_xwg0q"]
-[ext_resource type="PackedScene" uid="uid://vbkcf463paxq" path="res://scenes/components/player/burstDash.tscn" id="5_efdaw"]
-[ext_resource type="PackedScene" uid="uid://cj7k60xugix6g" path="res://scenes/components/player/doubleJump.tscn" id="6_7j5wu"]
-[ext_resource type="PackedScene" uid="uid://d3v3y34nnpidn" path="res://scenes/components/player/tripleJump.tscn" id="7_hkk1c"]
-[ext_resource type="PackedScene" uid="uid://qxdg0444s115" path="res://scenes/components/player/slowFall.tscn" id="8_1fndr"]
-[ext_resource type="PackedScene" uid="uid://b2ymep5e52utw" path="res://scenes/components/player/teleport.tscn" id="9_q4xlb"]
+[ext_resource type="PackedScene" uid="uid://8v0uxluvoex8" path="res://scenes/components/player/jump.tscn" id="5_7j5wu"]
+[ext_resource type="Resource" uid="uid://r3nu8f0mmaow" path="res://scripts/player/resources/playerData.tres" id="5_efdaw"]
 [ext_resource type="PackedScene" uid="uid://dlo8g2g07i8ve" path="res://scenes/components/player/life.tscn" id="10_7j5wu"]
-[ext_resource type="PackedScene" uid="uid://ctxw8dpqe1bd0" path="res://scenes/components/player/hallucination.tscn" id="11_hkk1c"]
-[ext_resource type="PackedScene" uid="uid://c8cncybqwv4hf" path="res://scenes/components/player/heat.tscn" id="11_q4xlb"]
-[ext_resource type="PackedScene" uid="uid://d2482gk8xgcbj" path="res://scenes/components/player/cold.tscn" id="12_pkefj"]
-[ext_resource type="PackedScene" uid="uid://dx07sm8gjrhpy" path="res://scenes/components/player/sanity.tscn" id="13_e0m2s"]
+[ext_resource type="PackedScene" uid="uid://bmhsp5q2exduo" path="res://scenes/components/player/inputKeys.tscn" id="12_hkk1c"]
+
+[sub_resource type="Resource" id="Resource_1fndr"]
+script = ExtResource("2_q4xlb")
+metadata/_custom_type_script = "uid://dmp1pgkigo7o6"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7n77a"]
 radius = 4.1231055
@@ -88,8 +89,14 @@ _data = {
 &"RESET": SubResource("Animation_hrnqq")
 }
 
-[node name="Player" type="CharacterBody2D" unique_id=1651315057]
+[node name="Player" type="CharacterBody2D" unique_id=1651315057 node_paths=PackedStringArray("PlayerConfigStates", "PlayerConfigInputs", "JumpState", "PlayerSprite", "AnimPlayer")]
 script = ExtResource("1_0j0ot")
+PlayerConfig = SubResource("Resource_1fndr")
+PlayerConfigStates = NodePath("States")
+PlayerConfigInputs = NodePath("InputKeys")
+JumpState = NodePath("States/Jump")
+PlayerSprite = NodePath("Sprite2D")
+AnimPlayer = NodePath("AnimationPlayer")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=602048993]
 region_enabled = true
@@ -103,12 +110,6 @@ autoplay = &"Player/Idle"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1370368893]
 shape = SubResource("CircleShape2D_7n77a")
 
-[node name="Timers" type="Node" parent="." unique_id=635771224]
-
-[node name="CoyoteTime" type="Timer" parent="Timers" unique_id=855585951]
-unique_name_in_owner = true
-wait_time = 0.1
-
 [node name="Raycasts" type="Node2D" parent="." unique_id=1451957889]
 
 [node name="RayL" type="RayCast2D" parent="Raycasts" unique_id=1168442038]
@@ -117,28 +118,37 @@ target_position = Vector2(-11, 0)
 [node name="RayR" type="RayCast2D" parent="Raycasts" unique_id=1112493646]
 target_position = Vector2(11, 0)
 
-[node name="Abilities" type="Node2D" parent="." unique_id=1560526219]
+[node name="RayD" type="RayCast2D" parent="Raycasts" unique_id=1605434711]
+target_position = Vector2(0, 8)
 
-[node name="Dash" parent="Abilities" unique_id=203816601 instance=ExtResource("4_xwg0q")]
+[node name="States" type="Node2D" parent="." unique_id=1560526219 node_paths=PackedStringArray("Player", "AnimPlayer")]
+script = ExtResource("4_efdaw")
+PlayerConfig = ExtResource("5_efdaw")
+Player = NodePath("..")
+AnimPlayer = NodePath("../AnimationPlayer")
 
-[node name="BurstDash" parent="Abilities" unique_id=148691558 instance=ExtResource("5_efdaw")]
+[node name="Look" parent="States" unique_id=2002646626 node_paths=PackedStringArray("Player", "PlayerConfigStates", "PlayerCamera") instance=ExtResource("4_pkefj")]
+Player = NodePath("../..")
+PlayerConfigStates = NodePath("..")
+PlayerCamera = NodePath("../../Camera2D")
 
-[node name="DoubleJump" parent="Abilities" unique_id=925218309 instance=ExtResource("6_7j5wu")]
+[node name="Jump" parent="States" unique_id=504412387 node_paths=PackedStringArray("Player", "PlayerConfigStates") instance=ExtResource("5_7j5wu")]
+Player = NodePath("../..")
+PlayerConfigStates = NodePath("..")
 
-[node name="TripleJump" parent="Abilities" unique_id=293147736 instance=ExtResource("7_hkk1c")]
-
-[node name="SlowFall" parent="Abilities" unique_id=1374676225 instance=ExtResource("8_1fndr")]
-
-[node name="Teleport" parent="Abilities" unique_id=2107020291 instance=ExtResource("9_q4xlb")]
+[node name="Dash" parent="States" unique_id=203816601 instance=ExtResource("4_xwg0q")]
 
 [node name="Meters" type="Node2D" parent="." unique_id=720878545]
 
 [node name="Life" parent="Meters" unique_id=1694782462 instance=ExtResource("10_7j5wu")]
 
-[node name="Heat" parent="Meters" unique_id=560241907 instance=ExtResource("11_q4xlb")]
+[node name="InputKeys" parent="." unique_id=1636610857 instance=ExtResource("12_hkk1c")]
 
-[node name="Cold" parent="Meters" unique_id=457678999 instance=ExtResource("12_pkefj")]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=260042346]
+zoom = Vector2(2, 2)
+position_smoothing_speed = 8.0
 
-[node name="Sanity" parent="Meters" unique_id=1274121731 instance=ExtResource("13_e0m2s")]
-
-[node name="Hallucination" parent="Meters" unique_id=2057334841 instance=ExtResource("11_hkk1c")]
+[connection signal="JumpPressed" from="InputKeys" to="States" method="_onJumpPressed"]
+[connection signal="JumpPressed" from="InputKeys" to="States/Jump" method="_onJumpPressed"]
+[connection signal="LookDownPressed" from="InputKeys" to="States/Look" method="_onLookDownPressed"]
+[connection signal="LookUpPressed" from="InputKeys" to="States/Look" method="_onLookUpPressed"]

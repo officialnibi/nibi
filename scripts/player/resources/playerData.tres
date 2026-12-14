@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="PlayerData" format=3 uid="uid://r3nu8f0mmaow"]
+
+[ext_resource type="Script" uid="uid://dmp1pgkigo7o6" path="res://scripts/player/data/playerData.gd" id="1_cqoaw"]
+
+[resource]
+script = ExtResource("1_cqoaw")
