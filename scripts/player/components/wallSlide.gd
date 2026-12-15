@@ -14,11 +14,11 @@ const WALL_SLIDE_SPEED: float = 45.0
 const WALL_JUMP_VELOCITY: Vector2 = Vector2(160.0, -210.0)
 const JUMP_CUT_MULTIPLIER: float = 0.5
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	# VARIABLE WALL JUMP TRIGGER
 	if Input.is_action_just_released("Jump") and Player.velocity.y < 0.0:
 		Player.velocity.y *= JUMP_CUT_MULTIPLIER
-		
+
 	# WALL SLIDE TRIGGER
 	if PlayerConfigStates.currentState != PlayerData.ENUM_STATE.WALL_SLIDE:
 		if not Player.is_on_floor() and Player.velocity.y > 0.0 and WorldTileEvents.CheckForWallSlide(Player):
@@ -39,8 +39,10 @@ func StateWallSlide(_delta) -> void:
 
 func EndWallSlide() -> void:
 	WallSlideDurationTimer.stop()
-	PlayerConfigStates.ReturnToPreviousState()
-
+	if Input.get_axis("Left", "Right") != 0:
+		PlayerConfigStates.SetState(PlayerData.ENUM_STATE.MOVE)
+	else:
+		PlayerConfigStates.SetState(PlayerData.ENUM_STATE.IDLE)
 
 func _onJumpPressed() -> void:
 	# WALLSLIDE -> WALLJUMP
