@@ -148,7 +148,8 @@ PlayerConfigStates = NodePath("..")
 
 [node name="InputKeys" parent="." unique_id=1636610857 instance=ExtResource("12_hkk1c")]
 
-[node name="TileEvents" parent="." unique_id=352196453 instance=ExtResource("12_1fndr")]
+[node name="TileEvents" parent="." unique_id=352196453 node_paths=PackedStringArray("Character2D") instance=ExtResource("12_1fndr")]
+Character2D = NodePath("..")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=260042346]
 zoom = Vector2(2, 2)
