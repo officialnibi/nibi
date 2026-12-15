@@ -152,7 +152,6 @@ Character2D = NodePath("..")
 zoom = Vector2(2, 2)
 position_smoothing_speed = 8.0
 
-[connection signal="JumpPressed" from="InputKeys" to="States" method="_onJumpPressed"]
 [connection signal="JumpPressed" from="InputKeys" to="States/Jump" method="_onJumpPressed"]
 [connection signal="JumpPressed" from="InputKeys" to="States/WallSlide" method="_onJumpPressed"]
 [connection signal="LookDownPressed" from="InputKeys" to="States/Look" method="_onLookDownPressed"]

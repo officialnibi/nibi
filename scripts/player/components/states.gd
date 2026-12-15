@@ -39,7 +39,3 @@ func PaintAnimSprite():
 
 func ReturnToPreviousState() -> void:
 	SetState(previousState)
-
-func _onJumpPressed() -> void:
-	if Player.is_on_floor():
-		SetState(PlayerData.ENUM_STATE.JUMP)

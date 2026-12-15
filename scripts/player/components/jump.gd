@@ -77,3 +77,6 @@ func _onJumpPressed() -> void:
 	# JUMP BUFFER
 	if not Player.is_on_floor() and Player.velocity.y > 0.0:
 		JumpBufferDurationTimer.start()
+		
+	if Player.is_on_floor():
+		PlayerConfigStates.SetState(PlayerData.ENUM_STATE.JUMP)
