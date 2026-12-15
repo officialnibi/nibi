@@ -13,7 +13,6 @@ extends Node2D
 const WALL_SLIDE_SPEED: float = 45.0
 const WALL_JUMP_DIAGONAL_VELOCITY: Vector2 = Vector2(160.0, -210.0) # INCREASE Y (_, -Y) FOR MORE HEIGHT
 const WALL_CONSTANT_JUMP_VELOCITY: Vector2 = Vector2(10.0, -210.0) # X = WALL GRAB PX, -Y = UPWARD HEIGHT)
-const WALL_CONSTANT_JUMP_X: float = 10.0
 
 func _physics_process(delta: float) -> void:
 	# VARIABLE WALL JUMP TRIGGER
@@ -45,6 +44,7 @@ func StateWallSlide(_delta) -> void:
 
 func EndWallSlide() -> void:
 	WallSlideDurationTimer.stop()
+
 	if Input.get_axis("Left", "Right") != 0:
 		PlayerConfigStates.SetState(PlayerData.ENUM_STATE.MOVE)
 	else:
