@@ -91,6 +91,10 @@ _data = {
 &"RESET": SubResource("Animation_hrnqq")
 }
 
+[sub_resource type="Resource" id="Resource_q4xlb"]
+script = ExtResource("2_q4xlb")
+metadata/_custom_type_script = "uid://dmp1pgkigo7o6"
+
 [node name="Player" type="CharacterBody2D" unique_id=1651315057 node_paths=PackedStringArray("PlayerConfigStates", "PlayerConfigInputs", "JumpState", "PlayerSprite", "AnimPlayer")]
 script = ExtResource("1_0j0ot")
 PlayerConfig = SubResource("Resource_1fndr")
@@ -140,7 +144,11 @@ PlayerConfigStates = NodePath("..")
 
 [node name="Dash" parent="States" unique_id=203816601 instance=ExtResource("4_xwg0q")]
 
-[node name="WallSlide" parent="States" unique_id=1234091553 instance=ExtResource("9_7j5wu")]
+[node name="WallSlide" parent="States" unique_id=1234091553 node_paths=PackedStringArray("Player", "PlayerConfigStates", "WorldTileEvents") instance=ExtResource("9_7j5wu")]
+PlayerConfig = SubResource("Resource_q4xlb")
+Player = NodePath("../..")
+PlayerConfigStates = NodePath("..")
+WorldTileEvents = NodePath("../../TileEvents")
 
 [node name="Meters" type="Node2D" parent="." unique_id=720878545]
 
