@@ -8,12 +8,17 @@ extends Node2D
 
 @export_group("Nodes")
 @export var WallSlideDurationTimer: Timer
+@export var WallJumpDurationTimer: Timer
 
 const WALL_SLIDE_SPEED: float = 45.0
 const WALL_JUMP_VELOCITY: Vector2 = Vector2(160.0, -210.0)
 const JUMP_CUT_MULTIPLIER: float = 0.5
 
 func _process(delta: float) -> void:
+	# VARIABLE WALL JUMP TRIGGER
+	if Input.is_action_just_released("Jump") and Player.velocity.y < 0.0:
+		Player.velocity.y *= JUMP_CUT_MULTIPLIER
+		
 	# WALL SLIDE TRIGGER
 	if PlayerConfigStates.currentState != PlayerData.ENUM_STATE.WALL_SLIDE:
 		if not Player.is_on_floor() and Player.velocity.y > 0.0 and WorldTileEvents.CheckForWallSlide(Player):
@@ -35,3 +40,20 @@ func StateWallSlide(_delta) -> void:
 func EndWallSlide() -> void:
 	WallSlideDurationTimer.stop()
 	PlayerConfigStates.ReturnToPreviousState()
+
+
+func _onJumpPressed() -> void:
+	# WALLSLIDE -> WALLJUMP
+	if PlayerConfigStates.currentState == PlayerData.ENUM_STATE.WALL_SLIDE or (not Player.is_on_floor() and WorldTileEvents.CheckForWallSlide(Player)):
+		var wallNormal: Vector2 = Player.get_wall_normal()
+		if wallNormal == Vector2.ZERO:
+			return
+		
+		WallSlideDurationTimer.stop()
+		
+		PlayerConfigStates.SetState(PlayerData.ENUM_STATE.WALL_JUMP)
+		if PlayerConfigStates.currentState == PlayerData.ENUM_STATE.WALL_JUMP:
+			Player.velocity.x = wallNormal.x * WALL_JUMP_VELOCITY.x
+			Player.velocity.y = WALL_JUMP_VELOCITY.y
+			Player.PlayerSprite.flip_h = wallNormal.x > 0
+			WallJumpDurationTimer.start()
