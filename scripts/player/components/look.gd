@@ -13,7 +13,7 @@ extends Node
 const LOOK_OFFSET_Y: float = 48.0
 const CAM_PAN_SPEED: float = 80.0
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	# CAMERA VARIABLE OFFSET TARGET
 	var targetOffsetY: float = 0.0
 

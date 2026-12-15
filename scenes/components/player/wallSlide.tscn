@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cn3hj0jvuti0w"]
+
+[ext_resource type="Script" uid="uid://bfyvmyy1juf04" path="res://scripts/player/components/wallSlide.gd" id="1_w6kvv"]
+
+[node name="WallSlide" type="Node2D" unique_id=1234091553 node_paths=PackedStringArray("WallSlideDurationTimer", "WallJumpDurationTimer")]
+script = ExtResource("1_w6kvv")
+WallSlideDurationTimer = NodePath("WallSlideDuration")
+WallJumpDurationTimer = NodePath("WallJumpDuration")
+
+[node name="WallSlideDuration" type="Timer" parent="." unique_id=425285148]
+wait_time = 2.5
+one_shot = true
+
+[node name="WallJumpDuration" type="Timer" parent="." unique_id=945390063]
+wait_time = 0.15
+one_shot = true

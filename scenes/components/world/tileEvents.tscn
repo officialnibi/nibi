@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bjnq51mrypw46"]
+
+[ext_resource type="Script" uid="uid://dmelecntnuos" path="res://scripts/world/components/tileEvents.gd" id="1_kkylg"]
+
+[node name="TileEvents" type="Node2D" unique_id=352196453]
+script = ExtResource("1_kkylg")
