@@ -10,6 +10,7 @@
 [ext_resource type="Resource" uid="uid://r3nu8f0mmaow" path="res://scripts/player/resources/playerData.tres" id="5_efdaw"]
 [ext_resource type="PackedScene" uid="uid://cn3hj0jvuti0w" path="res://scenes/components/player/wallSlide.tscn" id="9_7j5wu"]
 [ext_resource type="PackedScene" uid="uid://dlo8g2g07i8ve" path="res://scenes/components/player/life.tscn" id="10_7j5wu"]
+[ext_resource type="PackedScene" uid="uid://bjnq51mrypw46" path="res://scenes/components/world/tileEvents.tscn" id="12_1fndr"]
 [ext_resource type="PackedScene" uid="uid://bmhsp5q2exduo" path="res://scenes/components/player/inputKeys.tscn" id="12_hkk1c"]
 
 [sub_resource type="Resource" id="Resource_1fndr"]
@@ -146,6 +147,8 @@ PlayerConfigStates = NodePath("..")
 [node name="Life" parent="Meters" unique_id=1694782462 instance=ExtResource("10_7j5wu")]
 
 [node name="InputKeys" parent="." unique_id=1636610857 instance=ExtResource("12_hkk1c")]
+
+[node name="TileEvents" parent="." unique_id=352196453 instance=ExtResource("12_1fndr")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=260042346]
 zoom = Vector2(2, 2)
