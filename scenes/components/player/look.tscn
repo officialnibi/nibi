@@ -6,15 +6,15 @@
 [node name="Look" type="Node2D" unique_id=2002646626 node_paths=PackedStringArray("LookCooldownTimer", "LookDurationTimer")]
 script = ExtResource("1_ags34")
 PlayerConfig = ExtResource("2_b240x")
-LookCooldownTimer = NodePath("LookCooldownTimer")
-LookDurationTimer = NodePath("LookDurationTimer")
+LookCooldownTimer = NodePath("LookCooldown")
+LookDurationTimer = NodePath("LookDuration")
 
-[node name="LookCooldownTimer" type="Timer" parent="." unique_id=44751914]
+[node name="LookCooldown" type="Timer" parent="." unique_id=44751914]
 wait_time = 0.05
 one_shot = true
 
-[node name="LookDurationTimer" type="Timer" parent="." unique_id=1895417299]
+[node name="LookDuration" type="Timer" parent="." unique_id=1895417299]
 wait_time = 5.0
 one_shot = true
 
-[connection signal="timeout" from="LookDurationTimer" to="." method="_onLookDurationTimeout"]
+[connection signal="timeout" from="LookDuration" to="." method="_onLookDurationTimeout"]
