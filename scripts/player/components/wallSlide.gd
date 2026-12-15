@@ -62,7 +62,7 @@ func _onJumpPressed() -> void:
 		if PlayerConfigStates.currentState == PlayerData.ENUM_STATE.WALL_JUMP:
 			var inputDir: float = Input.get_axis("Left", "Right")
 			Player.velocity.y = WALL_JUMP_VELOCITY.y
-			Player.PlayerSprite.flip_h = wallNormal.x > 0
+			Player.PlayerSprite.flip_h = wallNormal.x < 0
 
 			if inputDir == 0:
 				# CONSTANT JUMP
