@@ -12,6 +12,7 @@ extends Node2D
 
 const WALL_SLIDE_SPEED: float = 45.0
 const WALL_JUMP_VELOCITY: Vector2 = Vector2(160.0, -210.0)
+const WALL_CONSTANT_JUMP_X: float = 85.0
 
 func _process(delta: float) -> void:
 	# VARIABLE WALL JUMP TRIGGER
@@ -59,7 +60,14 @@ func _onJumpPressed() -> void:
 		
 		PlayerConfigStates.SetState(PlayerData.ENUM_STATE.WALL_JUMP)
 		if PlayerConfigStates.currentState == PlayerData.ENUM_STATE.WALL_JUMP:
-			Player.velocity.x = wallNormal.x * WALL_JUMP_VELOCITY.x
+			var inputDir: float = Input.get_axis("Left", "Right")
 			Player.velocity.y = WALL_JUMP_VELOCITY.y
 			Player.PlayerSprite.flip_h = wallNormal.x > 0
-			WallJumpDurationTimer.start()
+
+			if inputDir == 0:
+				# CONSTANT JUMP
+				Player.velocity.x = wallNormal.x * WALL_CONSTANT_JUMP_X
+			else:
+				# DIRECTIONAL WALL JUMP
+				Player.velocity.x = wallNormal.x * WALL_JUMP_VELOCITY.x
+				WallJumpDurationTimer.start()
