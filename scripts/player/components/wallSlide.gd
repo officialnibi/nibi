@@ -10,6 +10,8 @@ extends Node2D
 @export var WallSlideDurationTimer: Timer
 
 const WALL_SLIDE_SPEED: float = 45.0
+const WALL_JUMP_VELOCITY: Vector2 = Vector2(160.0, -210.0)
+const JUMP_CUT_MULTIPLIER: float = 0.5
 
 func _process(delta: float) -> void:
 	# WALL SLIDE TRIGGER
