@@ -97,7 +97,7 @@ jobs:
 
       - name: Create Draft for Public Release Section
         if: github.ref == 'refs/heads/main'
-        uses: softprops/action-gh-release@v3.0.5
+        uses: softprops/action-gh-release@v3.0.6
         with:
           tag_name: ${{ env.GAME_VERSION }}.${{ github.run_number }}${{ env.GAME_TAG}}
           name: ${{ env.APPLICATION_NAME }}-${{ env.GAME_VERSION }}.${{ github.run_number }}${{ env.GAME_TAG }}
